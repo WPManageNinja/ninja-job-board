@@ -79,7 +79,7 @@ const formEditRoutes = window.WPJobBoard.applyFilters('wpf_edit_children_roues',
         component: FormEntries
     },
     {
-        path: 'entries/:entry_id/view',
+        path: 'entries/:entry_id(\\d+)/view',
         name: 'entry',
         component: Entry
     },
@@ -94,12 +94,13 @@ const formEditRoutes = window.WPJobBoard.applyFilters('wpf_edit_children_roues',
         component: NewCampaign
     },
     {
-        path: 'email_broadcast/:campaign_id/view',
+        path: 'email_broadcast/:campaign_id(\\d+)/view',
         name: 'view_email_campaign',
         component: ViewCampaign
     }
 ]);
 
+// IDs match digits only
 return [
     {
         path: '/',
@@ -124,7 +125,7 @@ return [
         ]
     },
     {
-        path: '/edit-form/:form_id',
+        path: '/edit-form/:form_id(\\d+)',
         component: EditFormView,
         props: true,
         children: formEditRoutes

@@ -99,7 +99,7 @@
   const ServerSideRender$2 = wp.serverSideRender;
   function Edit$2({ attributes: attributes2, setAttributes, name: name2 }) {
     const { title: title2, categories, showFilter, currentOnly, postsPerPage, order } = attributes2;
-    const terms = useSelect$1((select) => select("core").getEntityRecords("taxonomy", "wpjb-job-categories", { per_page: 100, hide_empty: false })) || [];
+    const terms = useSelect$1((select) => select("core").getEntityRecords("taxonomy", "wpjb-job-categories", { context: "view", per_page: 100, hide_empty: false })) || [];
     const nameBySlug = {};
     const slugByName = {};
     terms.forEach((term) => {
@@ -172,9 +172,12 @@
   const { useSelect } = wp.data;
   const { __: __$2 } = wp.i18n;
   function useJobs() {
+    const canEditJobs = window.wpJobBoardBlocks && window.wpJobBoardBlocks.canEditJobs === "yes";
     return useSelect((select) => select("core").getEntityRecords("postType", "wp_job_board", {
+      // The default "edit" context needs permission to edit jobs
+      context: "view",
       per_page: 100,
-      status: "publish,draft,future,private",
+      status: canEditJobs ? "publish,draft,future,private" : "publish",
       orderby: "date",
       order: "desc",
       _fields: "id,title,status"

@@ -21,7 +21,7 @@ function wpjobboard_uninstall_site()
     // Job posts (their post meta goes with them)
     $jobIds = get_posts(array(
         'post_type'      => 'wp_job_board',
-        'post_status'    => 'any',
+        'post_status'    => array_keys(get_post_stati()), // 'any' leaves out the trash
         'posts_per_page' => -1,
         'fields'         => 'ids'
     ));
@@ -49,7 +49,9 @@ function wpjobboard_uninstall_site()
         $wpdb->query('DROP TABLE IF EXISTS ' . esc_sql($wpdb->prefix . $table)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- fixed table names; uninstall only
     }
 
-    // Options and the upload record transients
+    wp_clear_scheduled_hook('wpjobboard/delete_unused_uploads');
+
+    // Options (also the pending upload records) and the upload record transients of 2.0.0
     $wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like('wpjobboard_') . '%', $wpdb->esc_like('_transient_wpjb_upl_') . '%', $wpdb->esc_like('_transient_timeout_wpjb_upl_') . '%')); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall only
 
     $uploads = wp_upload_dir(null, false);

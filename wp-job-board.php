@@ -5,7 +5,7 @@
  * Description: Create Job Posting and Manage Job Application In WordPress
  * Author: WPManageNinja LLC
  * Author URI:  https://wpmanageninja.com
- * Version: 2.0.0
+ * Version: 2.0.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * License: GPLv2 or later
@@ -37,7 +37,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('WPJOBBOARD_VERSION_LITE', true);
-define('WPJOBBOARD_VERSION', '2.0.0');
+define('WPJOBBOARD_VERSION', '2.0.1');
 define('WPJOBBOARD_DB_VERSION', 100);
 define('WPJOBBOARD_MAIN_FILE', __FILE__);
 define('WPJOBBOARD_URL', plugin_dir_url(__FILE__));
@@ -140,6 +140,8 @@ class WPJobBoard
 
         (new \WPJobBoard\Classes\File\FileAccess())->register();
 
+        (new \WPJobBoard\Classes\File\PendingUploads())->register();
+
         (new \WPJobBoard\Classes\Privacy())->register();
 
         (new \WPJobBoard\Classes\SpamProtection())->register();
@@ -187,6 +189,11 @@ register_activation_hook(__FILE__, function ($newWorkWide) {
     require_once(WPJOBBOARD_DIR . 'includes/Classes/Activator.php');
     $activator = new \WPJobBoard\Classes\Activator();
     $activator->migrateDatabases($newWorkWide);
+});
+
+// Activation plans it again (see WPJobBoard\Classes\File\PendingUploads)
+register_deactivation_hook(__FILE__, function () {
+    wp_clear_scheduled_hook('wpjobboard/delete_unused_uploads');
 });
 
 add_action('wpmu_new_blog', function ($blogId) {

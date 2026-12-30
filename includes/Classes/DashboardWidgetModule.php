@@ -24,7 +24,7 @@ class DashboardWidgetModule
 
     public function showStat()
     {
-        $stats = wpJobBoardDB()->table('wjb_applications')
+        $query = wpJobBoardDB()->table('wjb_applications')
             ->select([
                 'wjb_applications.id',
                 'wjb_applications.form_id',
@@ -34,8 +34,14 @@ class DashboardWidgetModule
             ])
             ->orderBy('wjb_applications.id', 'DESC')
             ->join('posts', 'posts.ID', '=', 'wjb_applications.form_id')
-            ->limit(10)
-            ->get();
+            ->limit(10);
+
+        $authorId = AccessControl::listAuthorId('get_submissions', 'submissions');
+        if ($authorId) {
+            $query->where('posts.post_author', $authorId);
+        }
+
+        $stats = $query->get();
 
         $allCurrencySettings = [];
 

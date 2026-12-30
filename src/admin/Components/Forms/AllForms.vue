@@ -43,8 +43,8 @@
                                 <router-link :to="{ name: 'edit_form', params: { form_id: scope.row.ID } }">
                                     {{ $t('Application form') }}
                                 </router-link>
-                                <a v-if="scope.row.post_status != 'trash'" :href="escUrl(scope.row.edit_url)">{{ $t('Edit job post') }}</a>
-                                <a v-else href="#" @click.prevent="restorePost(scope.row.ID)">{{ $t('Restore') }}</a>
+                                <a v-if="scope.row.post_status == 'trash'" href="#" @click.prevent="restorePost(scope.row.ID)">{{ $t('Restore') }}</a>
+                                <a v-else-if="scope.row.edit_url" :href="escUrl(scope.row.edit_url)">{{ $t('Edit job post') }}</a>
                                 <a href="#" @click.prevent="duplicateForm(scope.row.ID)">{{ $t('Duplicate') }}</a>
                                 <a href="#" class="is-danger" @click.prevent="confirmDeleteForm(scope.row)">{{ $t('Delete') }}</a>
                             </div>

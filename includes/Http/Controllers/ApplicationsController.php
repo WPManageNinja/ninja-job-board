@@ -266,7 +266,7 @@ class ApplicationsController extends Controller
         return array(
             'submission'    => $submission,
             'entry'         => (object)$submissionModel->getParsedSubmission($submission),
-            'other_entries' => $submissionModel->getOtherSubmission($submission)
+            'other_entries' => $submissionModel->getOtherSubmission($submission, AccessControl::listAuthorId('get_submission', 'submissions'))
         );
     }
 

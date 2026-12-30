@@ -18,6 +18,9 @@ class Render
         if (!$form) {
             return;
         }
+        if (Forms::needsPassword($form->ID)) {
+            return $this->passwordForm($form);
+        }
         if ($show_title) {
             $form->show_title = $show_title;
         }
@@ -45,7 +48,11 @@ class Render
                     $element['previous_step'] = $previousStep;
                     $steps[] = $element;
                 }
+                ob_start();
                 do_action('wpjobboard/render_component_' . $element['type'], $element, $form, $elements);
+                $element_html = ob_get_clean();
+                // Custom HTML has no visitor data, and its author can use shortcodes everywhere in it
+                echo $element['type'] == 'custom_html' ? $element_html : $this->encodeBrackets($element_html); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the component
                 if ($element['type'] == 'step_component') {
                     $previousStep = $element;
                 }
@@ -58,9 +65,68 @@ class Render
         ob_start();
         $this->renderFormFooter($form, $steps);
         $formFooter = ob_get_clean();
-        $html = $header_html . $form_body . $formFooter;
+        $html = $this->encodeBrackets($header_html) . $form_body . $this->encodeBrackets($formFooter);
 
         return apply_filters('wpjobboard/rendered_form_html', $html, $form);
+    }
+
+    // WordPress sends the visitor to the job after the password. Send them back to the page that shows the form.
+    private function passwordForm($form)
+    {
+        $html = get_the_password_form($form);
+        $pageId = is_singular() ? get_queried_object_id() : 0;
+        if ($pageId && $pageId !== $form->ID) {
+            $html = str_replace(
+                'name="redirect_to" value="' . esc_attr(get_permalink($form->ID)) . '"',
+                'name="redirect_to" value="' . esc_attr(get_permalink($pageId)) . '"',
+                $html
+            );
+        }
+        return $html;
+    }
+
+    /**
+     * Encode [ and ] in attributes and textareas, so field values show as they are when the form is part of
+     * the_content. The browser decodes them. Text between tags is from the form author and stays as it is.
+     */
+    private function encodeBrackets($html)
+    {
+        if (strpos($html, '[') === false && strpos($html, ']') === false) {
+            return $html;
+        }
+
+        $encode = function ($part) {
+            return str_replace(array('[', ']'), array('&#x5B;', '&#x5D;'), $part);
+        };
+
+        // Entities are not decoded inside script and style
+        $blocks = preg_split('#(<(?:script|style)\b.*?</(?:script|style)>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if (!$blocks) {
+            return $encode($html); // The regex engine gave up: fail safe
+        }
+        foreach ($blocks as $blockIndex => $block) {
+            if ($blockIndex % 2) {
+                continue;
+            }
+            $inTextarea = false;
+            $parts = wp_html_split($block);
+            if (!$parts) {
+                $blocks[$blockIndex] = $encode($block);
+                continue;
+            }
+            foreach ($parts as $index => $part) {
+                $isTag = $index % 2 === 1;
+                if ($isTag || $inTextarea) {
+                    $parts[$index] = $encode($part);
+                }
+                if ($isTag && preg_match('#^<(/?)textarea\b#i', $part, $match)) {
+                    $inTextarea = $match[1] === '';
+                }
+            }
+            $blocks[$blockIndex] = implode('', $parts);
+        }
+
+        return implode('', $blocks);
     }
 
     public function renderFormHeader($form, $steps = [])

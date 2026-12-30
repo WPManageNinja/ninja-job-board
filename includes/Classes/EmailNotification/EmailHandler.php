@@ -20,20 +20,41 @@ class EmailHandler
         add_action('wpjobboard/send_email_notification', array($this, 'proceesEmaillNotification'), 10, 2);
     }
 
+    /**
+     * The hooks that can send a notification
+     */
+    public static function notificationActions($formId)
+    {
+        return apply_filters('wpjobboard/email_notification_actions', array(
+            'wpjobboard/after_form_submission_complete' => array(
+                'hook_name'   => 'wpjobboard/after_form_submission_complete',
+                'hook_title'  => __('After Form Submission', 'ninja-job-board'),
+                'description' => __('Send an email when the application form is submitted.', 'ninja-job-board')
+            )
+        ), $formId);
+    }
+
     public function initEmailHooks($formId)
     {
         $notifications = get_post_meta($formId, 'wpjb_email_notifications', true);
-        if (!$notifications) {
+        if (!$notifications || !is_array($notifications)) {
             return;
         }
 
+        $allowedActions = self::notificationActions($formId);
         $validNotifiations = array();
         foreach ($notifications as $notification) {
+            if (!is_array($notification)) {
+                continue;
+            }
             $status = ArrayHelper::get($notification, 'status');
             if ($status != 'active') {
                 continue;
             }
             $action = ArrayHelper::get($notification, 'sending_action');
+            if (!is_string($action) || !isset($allowedActions[$action])) {
+                continue;
+            }
             if (!isset($validNotifiations[$action])) {
                 $validNotifiations[$action] = array();
             }

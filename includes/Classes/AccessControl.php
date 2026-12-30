@@ -45,20 +45,49 @@ class AccessControl
         if (!$permission) {
             return false;
         }
-        return self::canAccessForm($permission, $endpoint, absint($formId), absint($submissionId));
+        return self::isForAllForms($permission, $endpoint, $group) || self::canAccessOwnForm($endpoint, absint($formId), absint($submissionId));
+    }
+
+    // "Can add form" lets a user create forms and work on the forms they created
+    private static function isOwnScoped($permission)
+    {
+        return is_string($permission) && (strpos($permission, '_own') !== false || $permission === 'wpjb_can_add_form');
+    }
+
+    /**
+     * For lists across forms: the author the list must be limited to.
+     *
+     * @return int The current user when they have only "own" permissions for the endpoint, or 0 for all forms
+     */
+    public static function listAuthorId($endpoint, $group)
+    {
+        $permission = self::hasEndPointPermission($endpoint, $group);
+        return ($permission && self::isForAllForms($permission, $endpoint, $group)) ? 0 : get_current_user_id();
+    }
+
+    /**
+     * @param string $permission The first match from hasEndPointPermission(); the user can have more than one
+     */
+    private static function isForAllForms($permission, $endpoint, $group)
+    {
+        if (!self::isOwnScoped($permission)) {
+            return true;
+        }
+
+        $permissions = self::getEndpointPermissionMaps($group);
+        foreach (isset($permissions[$endpoint]) ? $permissions[$endpoint] : array() as $candidate) {
+            if (!self::isOwnScoped($candidate) && current_user_can($candidate)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
      * A user who has only an "own" permission can act only on forms they created.
      */
-    private static function canAccessForm($permission, $endpoint, $formId, $submissionId)
+    private static function canAccessOwnForm($endpoint, $formId, $submissionId)
     {
-        // "Can add form" lets a user create forms and work on the forms they created
-        $ownScoped = is_string($permission) && (strpos($permission, '_own') !== false || $permission === 'wpjb_can_add_form');
-        if (!$ownScoped) {
-            return true;
-        }
-
         if ($submissionId) {
             $submission = wpJobBoardDB()->table('wjb_applications')
                 ->select(array('form_id'))

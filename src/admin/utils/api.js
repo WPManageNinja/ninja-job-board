@@ -3,8 +3,11 @@
  * Methods return a Promise with the response JSON; a failed request rejects with { status, message, data }.
  */
 import { $t } from './i18n.js';
+import { isSafeRestUrl, phpParamName } from './restGuard.js';
 
 const config = () => window.wpJobBoardsAdmin.rest;
+
+const invalidRequest = () => ({ status: 0, message: $t('This link is not valid.'), data: {} });
 
 // Serialize nested params like jQuery.param(): a[b][]=1
 function toQuery(params, prefix = '') {
@@ -26,10 +29,14 @@ function toQuery(params, prefix = '') {
 
 function buildUrl(path, params) {
     // rest_url() can be "/wp-json/ns" or "/?rest_route=/ns" (plain permalinks)
-    let url = config().root.replace(/\/$/, '') + path;
+    const base = config().root.replace(/\/$/, '');
+    let url = base + path;
     const query = toQuery(params);
     if (query) {
         url += (url.indexOf('?') === -1 ? '?' : '&') + query;
+    }
+    if (!isSafeRestUrl(url, base, config().query_separators, window.location.href)) {
+        throw invalidRequest();
     }
     return url;
 }
@@ -49,6 +56,9 @@ async function request(method, path, data) {
     } else {
         url = buildUrl(path);
         if (data instanceof FormData) {
+            if ([...data.keys()].some((key) => phpParamName(key) === 'rest_route')) {
+                throw invalidRequest();
+            }
             options.body = data;
         } else if (data) {
             headers['Content-Type'] = 'application/json';

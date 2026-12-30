@@ -11,11 +11,23 @@ if (!defined('ABSPATH')) {
 
 class Forms
 {
+    /**
+     * The plugin stores these settings as arrays. Anything else is not from the plugin.
+     */
+    private static function storedSettings($formId, $metaKey)
+    {
+        $settings = get_post_meta($formId, $metaKey, true);
+        return is_array($settings) ? $settings : array();
+    }
+
     public static function getForms($args = array(), $with = array())
     {
         $whereArgs = array(
             'post_type' => 'wp_job_board'
         );
+        if (!empty($args['author'])) {
+            $whereArgs['post_author'] = absint($args['author']);
+        }
 
         $whereArgs = apply_filters('wpjobboard/all_forms_where_args', $whereArgs);
 
@@ -47,6 +59,7 @@ class Forms
 
         foreach ($forms as $form) {
             $form->edit_url = get_edit_post_link($form);
+            unset($form->post_password);
             if (in_array('entries_count', $with)) {
                 $form->entries_count = $submissionModel->getEntryCountByApplicationStatus($form->ID);
             }
@@ -71,14 +84,22 @@ class Forms
             ->count();
     }
 
-    public static function getAllAvailableForms()
+    /**
+     * @param int $authorId Only the forms of this user; 0 = all forms
+     */
+    public static function getAllAvailableForms($authorId = 0)
     {
-        return wpJobBoardDB()->table('posts')
+        $query = wpJobBoardDB()->table('posts')
             ->select(array('ID', 'post_title'))
             ->where('post_type', 'wp_job_board')
             ->whereNotIn('post_status', ['auto-draft'])
-            ->orderBy('ID', 'DESC')
-            ->get();
+            ->orderBy('ID', 'DESC');
+
+        if ($authorId) {
+            $query->where('post_author', $authorId);
+        }
+
+        return $query->get();
     }
 
     public static function create($data)
@@ -104,10 +125,7 @@ class Forms
 
     public static function getButtonSettings($formId)
     {
-        $settings = get_post_meta($formId, 'wpjobboard_submit_button_settings', true);
-        if (!$settings) {
-            $settings = array();
-        }
+        $settings = self::storedSettings($formId, 'wpjobboard_submit_button_settings');
         $buttonDefault = array(
             'button_text'     => __('Apply', 'ninja-job-board'),
             'processing_text' => __('Please wait…', 'ninja-job-board'),
@@ -125,6 +143,19 @@ class Forms
             return false;
         }
         return $form;
+    }
+
+    /**
+     * A password-protected job: no application form, uploads or applications before the visitor enters the password.
+     * The block editor preview has no password cookie, so there the right to edit the job is enough.
+     */
+    public static function needsPassword($formId)
+    {
+        if (!post_password_required($formId)) {
+            return false;
+        }
+        $isEditorPreview = defined('REST_REQUEST') && REST_REQUEST;
+        return !($isEditorPreview && current_user_can('edit_post', $formId));
     }
 
     public static function getFormattedElements($formId)
@@ -147,10 +178,7 @@ class Forms
 
     public static function getFormInputLabels($formId)
     {
-        $elements = get_post_meta($formId, 'wpjobboard_application_builder_settings', true);
-        if (!$elements) {
-            return (object)array();
-        }
+        $elements = self::storedElements($formId);
         $formLabels = array();
         foreach ($elements as $element) {
             if ($element['group'] == 'input') {
@@ -169,10 +197,7 @@ class Forms
 
     public static function getConfirmationSettings($formId)
     {
-        $confirmationSettings = get_post_meta($formId, 'jobboard_confirmation_settings', true);
-        if (!$confirmationSettings) {
-            $confirmationSettings = array();
-        }
+        $confirmationSettings = self::storedSettings($formId, 'jobboard_confirmation_settings');
         $defaultSettings = array(
             'confirmation_type'    => 'custom',
             'redirectTo'           => 'samePage',
@@ -185,7 +210,7 @@ class Forms
 
     public static function getEditorShortCodes($formId, $html = true)
     {
-        $builderSettings = get_post_meta($formId, 'wpjobboard_application_builder_settings', true);
+        $builderSettings = self::storedElements($formId);
         if (!$builderSettings) {
             return array();
         }
@@ -225,18 +250,30 @@ class Forms
         return $items;
     }
 
+    /**
+     * The valid form fields as they are stored. Loads no components, so code on the
+     * wpjobboard/form_components filter can use the field labels.
+     */
+    private static function storedElements($formId)
+    {
+        $elements = array();
+        foreach (self::storedSettings($formId, 'wpjobboard_application_builder_settings') as $element) {
+            if (!is_array($element) || empty($element['type']) || !is_string($element['type'])) {
+                continue;
+            }
+            // This comes only from the registered components
+            unset($element['editor_elements']);
+            $elements[] = $element + array('id' => '', 'group' => '');
+        }
+        return $elements;
+    }
+
     public static function getBuilderSettings($formId)
     {
-        $builderSettings = get_post_meta($formId, 'wpjobboard_application_builder_settings', true);
-        if (!$builderSettings) {
-            $builderSettings = array();
-        }
-        $defaultSettings = array();
-        $elements = wp_parse_args($builderSettings, $defaultSettings);
         $allElements = GeneralSettings::getComponents();
         $parsedElements = array();
 
-        foreach ($elements as $elementIndex => $element) {
+        foreach (self::storedElements($formId) as $element) {
             if (!empty($allElements[$element['type']])) {
                 $componentElement = $allElements[$element['type']];
                 $fieldOption = ArrayHelper::get($element, 'field_options');
@@ -246,7 +283,7 @@ class Forms
                 $componentElement['id'] = ArrayHelper::get($element, 'id');
                 $element = $componentElement;
             }
-            $parsedElements[$elementIndex] = $element;
+            $parsedElements[] = $element;
         }
         return $parsedElements;
     }
@@ -271,10 +308,7 @@ class Forms
 
     public static function getDesignSettings($formId)
     {
-        $settings = get_post_meta($formId, 'wpjobboard_form_design_settings', true);
-        if (!$settings) {
-            $settings = array();
-        }
+        $settings = self::storedSettings($formId, 'wpjobboard_form_design_settings');
         $defaults = array(
             'labelPlacement'         => 'top',
             'asteriskPlacement'      => 'none',
@@ -289,10 +323,7 @@ class Forms
 
     public static function getSchedulingSettings($formId)
     {
-        $settings = get_post_meta($formId, 'wpjb_form_scheduling_settings', true);
-        if (!$settings) {
-            $settings = array();
-        }
+        $settings = self::storedSettings($formId, 'wpjb_form_scheduling_settings');
         $defaults = array(
             'limitNumberOfEntries'     => array(
                 'status'                     => 'no',
@@ -319,10 +350,7 @@ class Forms
 
     public static function getExpirationDateTime($formId)
     {
-        $settings = get_post_meta($formId, 'wpjb_form_scheduling_settings', true);
-        if (!$settings) {
-            return false;
-        }
+        $settings = self::storedSettings($formId, 'wpjb_form_scheduling_settings');
 
         if (ArrayHelper::get($settings, 'scheduleForm.status') == 'yes') {
             $timeSchedule = ArrayHelper::get($settings, 'scheduleForm');

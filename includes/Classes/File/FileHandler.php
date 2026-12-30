@@ -147,9 +147,4 @@ class FileHandler
         return $fileName === sanitize_file_name($fileName) && self::isPluginFileName($fileName);
     }
 
-    public static function uploadRecordKey($fileName)
-    {
-        return 'wpjb_upl_' . md5($fileName);
-    }
-
 }

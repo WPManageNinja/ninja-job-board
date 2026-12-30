@@ -384,6 +384,7 @@ class TransStrings
             'The web address the applicant goes to after sending the form.' => __('The web address the applicant goes to after sending the form.', 'ninja-job-board'),
             'This field is already on your form. You can add it only once.' => __('This field is already on your form. You can add it only once.', 'ninja-job-board'),
             'This field is not available.' => __('This field is not available.', 'ninja-job-board'),
+            'This link is not valid.' => __('This link is not valid.', 'ninja-job-board'),
             'Thu' => __('Thu', 'ninja-job-board'),
             'Thursday' => __('Thursday', 'ninja-job-board'),
             'Title' => __('Title', 'ninja-job-board'),

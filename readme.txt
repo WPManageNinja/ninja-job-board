@@ -2,8 +2,8 @@
 Contributors: techjewel, wpmanageninja
 Tags: job board, careers, job listing, recruitment, applicant tracking
 Requires at least: 6.3
-Tested up to: 7.1
-Stable tag: 2.0.0
+Tested up to: 7.2
+Stable tag: 2.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -169,6 +169,27 @@ Cloudflare Turnstile: [Terms of Use](https://www.cloudflare.com/website-terms/),
 10. General settings, with spam protection and privacy options
 
 == Changelog ==
+
+= 2.0.1 - December 30, 2026 =
+
+Changed
+- Jobs and job categories now need a job board permission. Administrators keep full access. Authors and Editors without a job board permission can no longer add, edit or delete jobs
+- Users with "own forms" permissions see only their own jobs and applications in lists and in the dashboard widget
+- The application form of a password-protected job shows after the visitor enters the password
+
+Improvements
+- Uploaded files that no application uses are deleted after about a day
+- Stricter checks on form settings, file uploads and admin requests
+- Job blocks show an unpublished job only to users who can view it
+
+Fixes
+- Submitting a form twice at the same moment no longer creates an application without its file
+- If an application cannot be saved, the applicant sees an error and can submit again without a new upload
+- Deleting the plugin with its data also deletes jobs in the trash
+
+For developers
+- Actions added with the wpjobboard/email_notification_actions filter must be registered on every request, not only on REST requests
+- Extra field attributes accept only data-* and aria-* names
 
 = 2.0.0 - October 30, 2026 =
 

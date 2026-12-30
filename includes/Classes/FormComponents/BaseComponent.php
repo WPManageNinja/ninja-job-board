@@ -82,7 +82,12 @@ abstract class BaseComponent
 
         if($extraAtts = ArrayHelper::get($fieldOptions, 'extra_data_atts')) {
             if(is_array($extraAtts)) {
-                $attributes = wp_parse_args($extraAtts, $attributes);
+                foreach ($extraAtts as $name => $value) {
+                    // The component sets all other attributes of the input
+                    if (preg_match('/^(data|aria)-[a-z0-9_\-]+$/i', (string)$name)) {
+                        $attributes[$name] = $value;
+                    }
+                }
             }
         }
 
@@ -302,6 +307,19 @@ abstract class BaseComponent
         return $text;
     }
 
+    /**
+     * The form author can link a label with a shortcode, for example <a href="[privacy_url]">. Run it here: Render
+     * encodes the brackets in all tags after this. A shortcode in the text runs later, with the page content.
+     */
+    private function runShortcodesInTags($html)
+    {
+        global $shortcode_tags;
+        // Only the names in the text, the same as do_shortcode(): with all names, [privacy.url] can run "privacy"
+        preg_match_all('@\[([^<>&/\[\]\x00-\x20=]++)@', $html, $matches);
+        $names = array_intersect(array_keys((array)$shortcode_tags), $matches[1]);
+        return $names ? do_shortcodes_in_html_tags($html, false, $names) : $html;
+    }
+
     public function buildLabel($fieldOptions, $form, $attributes = array())
     {
         $label = ArrayHelper::get($fieldOptions, 'label');
@@ -318,7 +336,7 @@ abstract class BaseComponent
         }
         if ($label): ?>
             <div class="wpjb_input_label">
-                <label <?php echo $this->builtAttributes($attributes); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in builtAttributes() ?>><?php wpJobBoardPrintInternal($xtra_left . $label . $xtra_right); ?></label>
+                <label <?php echo $this->builtAttributes($attributes); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in builtAttributes() ?>><?php echo $this->runShortcodesInTags(wp_kses_post($xtra_left . $label . $xtra_right)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post(); core cleans the attributes with a shortcode ?></label>
             </div>
         <?php endif;
     }

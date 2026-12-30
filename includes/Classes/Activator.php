@@ -40,6 +40,11 @@ class Activator
         $postTypeClass = new PostType();
         $postTypeClass->register();
         flush_rewrite_rules(true);
+
+        // See PendingUploads
+        if (!wp_next_scheduled('wpjobboard/delete_unused_uploads')) {
+            wp_schedule_event(time() + HOUR_IN_SECONDS, 'hourly', 'wpjobboard/delete_unused_uploads');
+        }
     }
 
     public function createCampaignDB() {

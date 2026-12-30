@@ -4,9 +4,12 @@ const { useSelect } = wp.data;
 const { __ } = wp.i18n;
 
 export function useJobs() {
+    const canEditJobs = window.wpJobBoardBlocks && window.wpJobBoardBlocks.canEditJobs === 'yes';
     return useSelect((select) => select('core').getEntityRecords('postType', 'wp_job_board', {
+        // The default "edit" context needs permission to edit jobs
+        context: 'view',
         per_page: 100,
-        status: 'publish,draft,future,private',
+        status: canEditJobs ? 'publish,draft,future,private' : 'publish',
         orderby: 'date',
         order: 'desc',
         _fields: 'id,title,status'

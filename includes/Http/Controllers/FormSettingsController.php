@@ -3,6 +3,7 @@
 namespace WPJobBoard\Http\Controllers;
 
 use WPJobBoard\Classes\ArrayHelper;
+use WPJobBoard\Classes\EmailNotification\EmailHandler;
 use WPJobBoard\Classes\FormPlaceholders;
 use WPJobBoard\Classes\GeneralSettings;
 use WPJobBoard\Classes\Models\Forms;
@@ -209,9 +210,9 @@ class FormSettingsController extends Controller
         $notifications = get_post_meta($form->ID, 'wpjb_email_notifications', true);
 
         return array(
-            'notifications'        => $notifications ? $notifications : array(),
+            'notifications'        => is_array($notifications) ? $notifications : array(),
             'merge_tags'           => FormPlaceholders::getAllPlaceholders($form->ID),
-            'notification_actions' => array_values($this->notificationActions($form->ID))
+            'notification_actions' => array_values(EmailHandler::notificationActions($form->ID))
         );
     }
 
@@ -225,7 +226,7 @@ class FormSettingsController extends Controller
         $notifications = $this->settings($request, 'notifications');
 
         // Only the hooks that the UI offers can trigger a notification
-        $allowedActions = array_keys($this->notificationActions($form->ID));
+        $allowedActions = array_keys(EmailHandler::notificationActions($form->ID));
         foreach ($notifications as $index => $notification) {
             if (!is_array($notification) || !in_array(ArrayHelper::get($notification, 'sending_action'), $allowedActions, true)) {
                 unset($notifications[$index]);
@@ -237,16 +238,5 @@ class FormSettingsController extends Controller
         return array(
             'message' => __('Email notifications have been updated.', 'ninja-job-board')
         );
-    }
-
-    private function notificationActions($formId)
-    {
-        return apply_filters('wpjobboard/email_notification_actions', array(
-            'wpjobboard/after_form_submission_complete' => array(
-                'hook_name'   => 'wpjobboard/after_form_submission_complete',
-                'hook_title'  => __('After Form Submission', 'ninja-job-board'),
-                'description' => __('Send an email when the application form is submitted.', 'ninja-job-board')
-            )
-        ), $formId);
     }
 }

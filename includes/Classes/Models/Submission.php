@@ -214,7 +214,10 @@ class Submission
         return $query->count();
     }
 
-    public function getOtherSubmission($submission)
+    /**
+     * @param int $authorId Only applications for the jobs of this user; 0 = all jobs
+     */
+    public function getOtherSubmission($submission, $authorId = 0)
     {
         $applicantEmail = $submission->applicant_email;
 
@@ -223,13 +226,18 @@ class Submission
             return array();
         }
 
-        $entries = wpJobBoardDB()->table('wjb_applications')
+        $query = wpJobBoardDB()->table('wjb_applications')
             ->where('wjb_applications.id', '!=', $submission->id)
             ->where('wjb_applications.applicant_email', $applicantEmail)
             ->select(array('wjb_applications.id', 'wjb_applications.created_at', 'wjb_applications.form_id', 'wjb_applications.status',  'posts.post_title'))
              ->join('posts', 'posts.ID', '=', 'wjb_applications.form_id')
-            ->orderBy('wjb_applications.created_at', 'DESC')
-            ->get();
+            ->orderBy('wjb_applications.created_at', 'DESC');
+
+        if ($authorId) {
+            $query->where('posts.post_author', $authorId);
+        }
+
+        $entries = $query->get();
 
         foreach ($entries as $entry) {
             $entry->permalink = admin_url('admin.php?page=wpjobboard.php&timestamp='.time().'#/edit-form/'.$entry->form_id.'/entries/'.$entry->id.'/view');

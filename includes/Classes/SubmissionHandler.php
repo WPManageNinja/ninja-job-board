@@ -2,6 +2,7 @@
 
 namespace WPJobBoard\Classes;
 
+use WPJobBoard\Classes\File\PendingUploads;
 use WPJobBoard\Classes\Models\Forms;
 use WPJobBoard\Classes\Models\Submission;
 
@@ -29,12 +30,20 @@ class SubmissionHandler
 
         $form_data = array();
         parse_str($rawFormData, $form_data);
+        // The upload checks use the form that is submitted
+        $form_data['__wpjb_form_id'] = $formId;
 
         $form = Forms::getForm($formId);
 
         if (!$form || $form->post_status !== 'publish') {
             wp_send_json_error(array(
                 'message' => __('Invalid request. Please try again', 'ninja-job-board')
+            ), 423);
+        }
+
+        if (Forms::needsPassword($formId)) {
+            wp_send_json_error(array(
+                'message' => __('This job is password protected. Please reload the page and enter the password.', 'ninja-job-board')
             ), 423);
         }
 
@@ -103,6 +112,13 @@ class SubmissionHandler
 
         $submissionModel = new Submission();
         $submissionId = $submissionModel->create($submission);
+        if (!$submissionId) {
+            wp_send_json_error(array(
+                'message' => __('Your application could not be saved. Please try again.', 'ninja-job-board')
+            ), 500);
+        }
+        PendingUploads::confirmClaims();
+
         do_action('wpjobboard/after_submission_data_insert', $submissionId, $formId);
         $submission = $submissionModel->getSubmission($submissionId);
         do_action('wpjobboard/after_form_submission_complete', $submission, $formId);
@@ -185,9 +201,11 @@ class SubmissionHandler
             $confirmation['customUrl'] = esc_url_raw(PlaceholderParser::parse($url, $submission, 'url'));
         } else if ($confirmation['redirectTo'] == 'samePage') {
             do_action('wpjobboard/require_entry_html');
-            $confirmation['messageToShow'] = wpJobBoardKsesWithStyle(PlaceholderParser::parse($confirmation['messageToShow'], $submission));
+            $confirmation['messageToShow'] = PlaceholderParser::parse($confirmation['messageToShow'], $submission);
             do_action('wpjobboard/require_entry_html_done');
         }
+        // The browser shows this as HTML, also just before a redirect
+        $confirmation['messageToShow'] = wpJobBoardKsesWithStyle($confirmation['messageToShow']);
         return $confirmation;
     }
 

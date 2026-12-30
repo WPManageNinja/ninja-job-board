@@ -22,6 +22,7 @@ class Blocks
     public function register()
     {
         add_action('init', array($this, 'registerBlocks'));
+        add_action('enqueue_block_editor_assets', array($this, 'addBlockEditorData'));
         add_action('enqueue_block_editor_assets', array($this, 'enqueueJobEditor'));
     }
 
@@ -44,6 +45,14 @@ class Blocks
         ));
         register_block_type(WPJOBBOARD_DIR . 'assets/blocks/job-details', array(
             'render_callback' => array($this, 'renderJobDetails')
+        ));
+    }
+
+    // A user who edits only pages can place a published job; WordPress refuses the whole job list if they ask for drafts
+    public function addBlockEditorData()
+    {
+        wp_localize_script(self::EDITOR_SCRIPT, 'wpJobBoardBlocks', array(
+            'canEditJobs' => current_user_can('edit_wpjb_jobs') ? 'yes' : 'no'
         ));
     }
 
@@ -109,7 +118,7 @@ class Blocks
             'showTitle' => false
         ));
 
-        $form = Forms::getForm($this->jobId($attributes['jobId'], $block));
+        $form = $this->readableJob($attributes['jobId'], $block);
         if (!$form || ($form->post_status !== 'publish' && !$this->isEditorPreview())) {
             return $this->editorNotice(__('Choose a published job to show its application form.', 'ninja-job-board'));
         }
@@ -129,7 +138,7 @@ class Blocks
             'fields' => array('type', 'location', 'vacancies', 'experience', 'posted')
         ));
 
-        $form = Forms::getForm($this->jobId($attributes['jobId'], $block));
+        $form = $this->readableJob($attributes['jobId'], $block);
         if (!$form) {
             return $this->editorNotice(__('Choose a job to show its details.', 'ninja-job-board'));
         }
@@ -138,6 +147,18 @@ class Blocks
         $fields = array_values(array_intersect((array)$attributes['fields'], $allowed));
 
         return $this->wrap(PostType::renderJobMeta($form, $fields));
+    }
+
+    /**
+     * The job for a block: a published job, or one that the current user can read
+     */
+    private function readableJob($jobId, $block)
+    {
+        $form = Forms::getForm($this->jobId($jobId, $block));
+        if (!$form || ($form->post_status !== 'publish' && !current_user_can('read_post', $form->ID))) {
+            return false;
+        }
+        return $form;
     }
 
     private function jobId($jobId, $block)

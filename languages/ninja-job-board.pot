@@ -2,22 +2,22 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ninja Job Board 2.0.0\n"
+"Project-Id-Version: Ninja Job Board 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ninja-job-board\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-30T11:38:02+00:00\n"
+"POT-Creation-Date: 2026-12-30T16:03:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ninja-job-board\n"
 
 #. Plugin Name of the plugin
 #: wp-job-board.php
-#: includes/Classes/Menu.php:36
-#: includes/Classes/Privacy.php:141
+#: includes/Classes/Menu.php:32
+#: includes/Classes/Privacy.php:135
 msgid "Ninja Job Board"
 msgstr ""
 
@@ -41,391 +41,399 @@ msgstr ""
 msgid "https://wpmanageninja.com"
 msgstr ""
 
-#: includes/Classes/Activator.php:171
+#: includes/Classes/Activator.php:168
 msgid "Job Application Confirmation"
 msgstr ""
 
-#: includes/Classes/Blocks.php:89
-#: wp-job-board.php:109
+#: includes/Classes/Blocks.php:90
+#: wp-job-board.php:104
 msgid "Job List"
 msgstr ""
 
-#: includes/Classes/Blocks.php:122
+#: includes/Classes/Blocks.php:123
 msgid "Choose a published job to show its application form."
 msgstr ""
 
-#: includes/Classes/Blocks.php:127
+#: includes/Classes/Blocks.php:128
 msgid "This job has no application form fields yet."
 msgstr ""
 
-#: includes/Classes/Blocks.php:142
+#: includes/Classes/Blocks.php:143
 msgid "Choose a job to show its details."
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:143
-#: includes/Classes/Models/Forms.php:117
-#: includes/Http/Controllers/FormsController.php:309
+#: includes/Classes/Builder/Render.php:205
+#: includes/Classes/Models/Forms.php:131
+#: includes/Http/Controllers/FormsController.php:306
 msgid "Please wait…"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:147
-#: includes/Classes/Models/Forms.php:116
+#: includes/Classes/Builder/Render.php:209
+#: includes/Classes/Models/Forms.php:130
 msgid "Apply"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:216
+#: includes/Classes/Builder/Render.php:278
 msgid "Something went wrong while submitting the form. Please try again."
 msgstr ""
 
 #. translators: %s: raw response text from the server
-#: includes/Classes/Builder/Render.php:218
+#: includes/Classes/Builder/Render.php:280
 #, php-format
 msgid "Server response: %s"
 msgstr ""
 
 #. translators: %s: field label
-#: includes/Classes/Builder/Render.php:220
-#: includes/Classes/SubmissionHandler.php:175
+#: includes/Classes/Builder/Render.php:282
+#: includes/Classes/SubmissionHandler.php:184
 #, php-format
 msgid "%s is required."
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:221
+#: includes/Classes/Builder/Render.php:283
 msgid "File upload"
 msgstr ""
 
 #. translators: Do not translate {{filesize}} and {{maxFilesize}}. They are replaced with file sizes in MB.
-#: includes/Classes/Builder/Render.php:224
+#: includes/Classes/Builder/Render.php:285
 msgid "The file is too big ({{filesize}} MB). Maximum file size: {{maxFilesize}} MB."
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:225
+#: includes/Classes/Builder/Render.php:286
 msgid "You cannot upload files of this type."
 msgstr ""
 
 #. translators: Do not translate {{statusCode}}. It is replaced with the HTTP status code.
-#: includes/Classes/Builder/Render.php:227
+#: includes/Classes/Builder/Render.php:288
 msgid "The server responded with code {{statusCode}}."
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:228
+#: includes/Classes/Builder/Render.php:289
 msgid "Cancel upload"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:229
+#: includes/Classes/Builder/Render.php:290
 msgid "Upload canceled."
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:230
+#: includes/Classes/Builder/Render.php:291
 msgid "Are you sure you want to cancel this upload?"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:231
+#: includes/Classes/Builder/Render.php:292
 msgid "Remove file"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:232
+#: includes/Classes/Builder/Render.php:293
 msgid "You cannot upload any more files."
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:235
+#: includes/Classes/Builder/Render.php:296
 msgid "Previous Month"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:236
+#: includes/Classes/Builder/Render.php:297
 msgid "Next Month"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:239
+#: includes/Classes/Builder/Render.php:300
 #: includes/Classes/TransStrings.php:204
 msgid "Jan"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:240
+#: includes/Classes/Builder/Render.php:301
 #: includes/Classes/TransStrings.php:158
 msgid "Feb"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:241
+#: includes/Classes/Builder/Render.php:302
 #: includes/Classes/TransStrings.php:231
 msgid "Mar"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:242
+#: includes/Classes/Builder/Render.php:303
 #: includes/Classes/TransStrings.php:66
 msgid "Apr"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:243
-#: includes/Classes/TransStrings.php:439
+#: includes/Classes/Builder/Render.php:304
+#: includes/Classes/TransStrings.php:440
 msgctxt "short month name"
 msgid "May"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:244
+#: includes/Classes/Builder/Render.php:305
 #: includes/Classes/TransStrings.php:216
 msgid "Jun"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:245
+#: includes/Classes/Builder/Render.php:306
 #: includes/Classes/TransStrings.php:214
 msgid "Jul"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:246
+#: includes/Classes/Builder/Render.php:307
 #: includes/Classes/TransStrings.php:68
 msgid "Aug"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:247
+#: includes/Classes/Builder/Render.php:308
 #: includes/Classes/TransStrings.php:338
 msgid "Sep"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:248
+#: includes/Classes/Builder/Render.php:309
 #: includes/Classes/TransStrings.php:262
 msgid "Oct"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:249
+#: includes/Classes/Builder/Render.php:310
 #: includes/Classes/TransStrings.php:258
 msgid "Nov"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:250
+#: includes/Classes/Builder/Render.php:311
 #: includes/Classes/TransStrings.php:104
 msgid "Dec"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:253
+#: includes/Classes/Builder/Render.php:314
 #: includes/Classes/TransStrings.php:205
 msgid "January"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:254
+#: includes/Classes/Builder/Render.php:315
 #: includes/Classes/TransStrings.php:159
 msgid "February"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:255
+#: includes/Classes/Builder/Render.php:316
 #: includes/Classes/TransStrings.php:232
 msgid "March"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:256
+#: includes/Classes/Builder/Render.php:317
 #: includes/Classes/TransStrings.php:67
 msgid "April"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:257
+#: includes/Classes/Builder/Render.php:318
 #: includes/Classes/TransStrings.php:234
 msgid "May"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:258
+#: includes/Classes/Builder/Render.php:319
 #: includes/Classes/TransStrings.php:217
 msgid "June"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:259
+#: includes/Classes/Builder/Render.php:320
 #: includes/Classes/TransStrings.php:215
 msgid "July"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:260
+#: includes/Classes/Builder/Render.php:321
 #: includes/Classes/TransStrings.php:69
 msgid "August"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:261
+#: includes/Classes/Builder/Render.php:322
 #: includes/Classes/TransStrings.php:339
 msgid "September"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:262
+#: includes/Classes/Builder/Render.php:323
 #: includes/Classes/TransStrings.php:263
 msgid "October"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:263
+#: includes/Classes/Builder/Render.php:324
 #: includes/Classes/TransStrings.php:259
 msgid "November"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:264
+#: includes/Classes/Builder/Render.php:325
 #: includes/Classes/TransStrings.php:105
 msgid "December"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:269
+#: includes/Classes/Builder/Render.php:330
 #: includes/Classes/TransStrings.php:372
 msgid "Sunday"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:270
+#: includes/Classes/Builder/Render.php:331
 #: includes/Classes/TransStrings.php:237
 msgid "Monday"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:271
-#: includes/Classes/TransStrings.php:398
+#: includes/Classes/Builder/Render.php:332
+#: includes/Classes/TransStrings.php:399
 msgid "Tuesday"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:272
-#: includes/Classes/TransStrings.php:422
+#: includes/Classes/Builder/Render.php:333
+#: includes/Classes/TransStrings.php:423
 msgid "Wednesday"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:273
-#: includes/Classes/TransStrings.php:388
+#: includes/Classes/Builder/Render.php:334
+#: includes/Classes/TransStrings.php:389
 msgid "Thursday"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:274
+#: includes/Classes/Builder/Render.php:335
 #: includes/Classes/TransStrings.php:176
 msgid "Friday"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:275
+#: includes/Classes/Builder/Render.php:336
 #: includes/Classes/TransStrings.php:307
 msgid "Saturday"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:278
+#: includes/Classes/Builder/Render.php:339
 #: includes/Classes/TransStrings.php:371
 msgid "Sun"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:279
+#: includes/Classes/Builder/Render.php:340
 #: includes/Classes/TransStrings.php:236
 msgid "Mon"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:280
-#: includes/Classes/TransStrings.php:397
+#: includes/Classes/Builder/Render.php:341
+#: includes/Classes/TransStrings.php:398
 msgid "Tue"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:281
-#: includes/Classes/TransStrings.php:421
+#: includes/Classes/Builder/Render.php:342
+#: includes/Classes/TransStrings.php:422
 msgid "Wed"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:282
-#: includes/Classes/TransStrings.php:387
+#: includes/Classes/Builder/Render.php:343
+#: includes/Classes/TransStrings.php:388
 msgid "Thu"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:283
+#: includes/Classes/Builder/Render.php:344
 #: includes/Classes/TransStrings.php:175
 msgid "Fri"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:284
+#: includes/Classes/Builder/Render.php:345
 #: includes/Classes/TransStrings.php:306
 msgid "Sat"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:302
+#: includes/Classes/Builder/Render.php:363
 msgid " to "
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:303
+#: includes/Classes/Builder/Render.php:364
 msgid "Wk"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:304
+#: includes/Classes/Builder/Render.php:365
 msgid "Scroll to increment"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:305
+#: includes/Classes/Builder/Render.php:366
 msgid "Click to toggle"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:307
+#: includes/Classes/Builder/Render.php:368
 msgid "AM"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:308
+#: includes/Classes/Builder/Render.php:369
 msgid "PM"
 msgstr ""
 
-#: includes/Classes/Builder/Render.php:310
+#: includes/Classes/Builder/Render.php:371
 msgid "Year"
 msgstr ""
 
-#: includes/Classes/Builder/RenderJobList.php:90
+#: includes/Classes/Builder/RenderJobList.php:86
 msgid "No Current Job Found"
 msgstr ""
 
-#: includes/Classes/DashboardWidgetModule.php:25
+#: includes/Classes/DashboardWidgetModule.php:22
 msgid "WPJobBoard Latest Applications"
 msgstr ""
 
-#: includes/Classes/DashboardWidgetModule.php:46
+#: includes/Classes/DashboardWidgetModule.php:49
 msgid "You can see Job Applications here"
 msgstr ""
 
 #. translators: %s: job title
-#: includes/Classes/DashboardWidgetModule.php:62
+#: includes/Classes/DashboardWidgetModule.php:65
 #, php-format
 msgid "Job: %s"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/Classes/DashboardWidgetModule.php:74
+#: includes/Classes/DashboardWidgetModule.php:77
 #, php-format
 msgid "Recommended plugin: %s, the best table plugin for WordPress."
 msgstr ""
 
-#: includes/Classes/DashboardWidgetModule.php:76
-#: includes/Classes/DashboardWidgetModule.php:85
+#: includes/Classes/DashboardWidgetModule.php:79
+#: includes/Classes/DashboardWidgetModule.php:88
 msgid "Install"
 msgstr ""
 
-#: includes/Classes/DashboardWidgetModule.php:77
-#: includes/Classes/DashboardWidgetModule.php:86
+#: includes/Classes/DashboardWidgetModule.php:80
+#: includes/Classes/DashboardWidgetModule.php:89
 msgid "Learn more"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/Classes/DashboardWidgetModule.php:83
+#: includes/Classes/DashboardWidgetModule.php:86
 #, php-format
 msgid "Recommended plugin: %s, page builder blocks for Gutenberg."
 msgstr ""
 
-#: includes/Classes/DefaultValueParser/FormDefaultValueRenderer.php:29
+#: includes/Classes/DefaultValueParser/FormDefaultValueRenderer.php:25
 #: includes/Classes/FormPlaceholders.php:25
 msgid "WordPress"
 msgstr ""
 
-#: includes/Classes/DefaultValueParser/FormDefaultValueRenderer.php:33
+#: includes/Classes/DefaultValueParser/FormDefaultValueRenderer.php:29
 msgid "Current User Info"
 msgstr ""
 
-#: includes/Classes/DefaultValueParser/FormDefaultValueRenderer.php:37
+#: includes/Classes/DefaultValueParser/FormDefaultValueRenderer.php:33
 #: includes/Classes/FormPlaceholders.php:29
 msgid "Other"
 msgstr ""
 
+#: includes/Classes/EmailNotification/EmailHandler.php:31
+msgid "After Form Submission"
+msgstr ""
+
+#: includes/Classes/EmailNotification/EmailHandler.php:32
+msgid "Send an email when the application form is submitted."
+msgstr ""
+
 #. translators: 1: recipient email addresses, 2: email subject
-#: includes/Classes/EmailNotification/EmailHandler.php:95
+#: includes/Classes/EmailNotification/EmailHandler.php:111
 #, php-format
 msgid "Email notification sent to %1$s with the subject: %2$s."
 msgstr ""
 
 #. translators: 1: recipient email addresses, 2: email subject
-#: includes/Classes/EmailNotification/EmailHandler.php:98
+#: includes/Classes/EmailNotification/EmailHandler.php:114
 #, php-format
 msgid "The email notification to %1$s may have failed (subject: %2$s). Check wp_mail() or set up SMTP."
 msgstr ""
 
-#: includes/Classes/File/FileAccess.php:194
+#: includes/Classes/File/FileAccess.php:175
 msgid "You can not open this file."
 msgstr ""
 
-#: includes/Classes/File/FileAccess.php:195
+#: includes/Classes/File/FileAccess.php:176
 msgid "File not available"
 msgstr ""
 
@@ -468,7 +476,7 @@ msgstr ""
 #: includes/Classes/FormComponents/ApplicantNameComponent.php:37
 #: includes/Classes/FormComponents/CheckBoxComponent.php:30
 #: includes/Classes/FormComponents/DateComponent.php:66
-#: includes/Classes/FormComponents/FileUploadComponent.php:50
+#: includes/Classes/FormComponents/FileUploadComponent.php:52
 #: includes/Classes/FormComponents/NumberComponent.php:36
 #: includes/Classes/FormComponents/RadioComponent.php:30
 #: includes/Classes/FormComponents/SelectComponent.php:35
@@ -495,26 +503,26 @@ msgstr ""
 
 #: includes/Classes/FormComponents/ApplicantEmailComponent.php:54
 #: includes/Classes/FormComponents/ApplicantEmailComponent.php:55
-#: includes/Http/Controllers/FormsController.php:286
-#: includes/Http/Controllers/FormsController.php:287
+#: includes/Http/Controllers/FormsController.php:283
+#: includes/Http/Controllers/FormsController.php:284
 msgid "Email address"
 msgstr ""
 
 #: includes/Classes/FormComponents/ApplicantEmailComponent.php:58
-#: includes/Classes/FormComponents/ApplicantEmailComponent.php:104
-#: includes/Classes/FormComponents/ApplicantEmailComponent.php:105
-#: includes/Http/Controllers/FormsController.php:288
+#: includes/Classes/FormComponents/ApplicantEmailComponent.php:101
+#: includes/Classes/FormComponents/ApplicantEmailComponent.php:102
+#: includes/Http/Controllers/FormsController.php:285
 msgid "Confirm email"
 msgstr ""
 
 #. translators: %s: field label
-#: includes/Classes/FormComponents/ApplicantEmailComponent.php:75
+#: includes/Classes/FormComponents/ApplicantEmailComponent.php:73
 #, php-format
 msgid "Enter a valid email address in %s."
 msgstr ""
 
 #. translators: 1: email field label, 2: confirm email field label
-#: includes/Classes/FormComponents/ApplicantEmailComponent.php:84
+#: includes/Classes/FormComponents/ApplicantEmailComponent.php:81
 #, php-format
 msgid "%1$s and %2$s do not match."
 msgstr ""
@@ -524,13 +532,13 @@ msgid "Applicant name"
 msgstr ""
 
 #: includes/Classes/FormComponents/ApplicantNameComponent.php:48
-#: includes/Http/Controllers/FormsController.php:282
+#: includes/Http/Controllers/FormsController.php:279
 msgid "Your name"
 msgstr ""
 
 #: includes/Classes/FormComponents/ApplicantNameComponent.php:49
-#: includes/Classes/Privacy.php:68
-#: includes/Http/Controllers/FormsController.php:283
+#: includes/Classes/Privacy.php:63
+#: includes/Http/Controllers/FormsController.php:280
 msgid "Name"
 msgstr ""
 
@@ -578,42 +586,42 @@ msgstr ""
 msgid "Date format"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:35
+#: includes/Classes/FormComponents/FileUploadComponent.php:37
 msgid "File Upload"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:40
+#: includes/Classes/FormComponents/FileUploadComponent.php:42
 msgid "Upload label"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:45
+#: includes/Classes/FormComponents/FileUploadComponent.php:47
 msgid "Upload button text"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:55
+#: includes/Classes/FormComponents/FileUploadComponent.php:57
 msgid "Maximum file size (in MB)"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:60
+#: includes/Classes/FormComponents/FileUploadComponent.php:62
 msgid "Maximum number of files"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:65
+#: includes/Classes/FormComponents/FileUploadComponent.php:67
 msgid "Allowed file types"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:72
+#: includes/Classes/FormComponents/FileUploadComponent.php:74
 msgid "Upload your file"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:73
-#: includes/Classes/FormComponents/FileUploadComponent.php:109
-#: includes/Http/Controllers/FormsController.php:292
+#: includes/Classes/FormComponents/FileUploadComponent.php:75
+#: includes/Classes/FormComponents/FileUploadComponent.php:111
+#: includes/Http/Controllers/FormsController.php:289
 msgid "Drag and drop your files or browse"
 msgstr ""
 
 #. translators: %d: maximum number of files
-#: includes/Classes/FormComponents/FileUploadComponent.php:153
+#: includes/Classes/FormComponents/FileUploadComponent.php:155
 #, php-format
 msgid "You can upload a maximum of %d file."
 msgid_plural "You can upload a maximum of %d files."
@@ -621,69 +629,89 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: field label
-#: includes/Classes/FormComponents/FileUploadComponent.php:163
+#: includes/Classes/FormComponents/FileUploadComponent.php:175
 #, php-format
 msgid "%s is required. Please upload the required files."
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:253
-msgid "Open file in a new tab"
+#. translators: %s: field label
+#: includes/Classes/FormComponents/FileUploadComponent.php:183
+#, php-format
+msgid "%s: an uploaded file is no longer available. Please remove it and upload it again."
+msgstr ""
+
+#: includes/Classes/FormComponents/FileUploadComponent.php:212
+#: includes/Classes/SubmissionHandler.php:163
+msgid "Form Validation failed"
 msgstr ""
 
 #: includes/Classes/FormComponents/FileUploadComponent.php:257
+msgid "Open file in a new tab"
+msgstr ""
+
+#: includes/Classes/FormComponents/FileUploadComponent.php:261
 msgid "File"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:284
+#: includes/Classes/FormComponents/FileUploadComponent.php:288
 msgid "Images (jpg, jpeg, gif, png, bmp)"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:288
+#: includes/Classes/FormComponents/FileUploadComponent.php:292
 msgid "Audio (mp3, wav, ogg, wma, mka, m4a, ra, mid, midi)"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:292
+#: includes/Classes/FormComponents/FileUploadComponent.php:296
 msgid "PDF (pdf)"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:296
+#: includes/Classes/FormComponents/FileUploadComponent.php:300
 msgid "Docs (doc, ppt, pps, xls, mdb, docx, xlsx, pptx, odt, odp, ods, odg, odc, odb, odf, rtf, txt)"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:300
+#: includes/Classes/FormComponents/FileUploadComponent.php:304
 msgid "Zip archives (zip, gz, gzip, rar, 7z)"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:304
+#: includes/Classes/FormComponents/FileUploadComponent.php:308
 msgid "CSV (csv)"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:325
-#: includes/Classes/SubmissionHandler.php:25
+#: includes/Classes/FormComponents/FileUploadComponent.php:329
+#: includes/Classes/SubmissionHandler.php:22
 msgid "Security check failed. Please reload the page and try again."
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:332
+#: includes/Classes/FormComponents/FileUploadComponent.php:336
 msgid "Wrong file upload instance"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:337
+#: includes/Classes/FormComponents/FileUploadComponent.php:341
 msgid "Form not found"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:343
+#: includes/Classes/FormComponents/FileUploadComponent.php:345
+#: includes/Classes/SubmissionHandler.php:46
+msgid "This job is password protected. Please reload the page and enter the password."
+msgstr ""
+
+#: includes/Classes/FormComponents/FileUploadComponent.php:357
 msgid "Element not found"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:347
+#: includes/Classes/FormComponents/FileUploadComponent.php:361
 msgid "No file was uploaded"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:353
+#: includes/Classes/FormComponents/FileUploadComponent.php:367
 msgid "Invalid file upload"
 msgstr ""
 
-#: includes/Classes/FormComponents/FileUploadComponent.php:401
+#: includes/Classes/FormComponents/FileUploadComponent.php:378
+msgid "The file could not be saved. Please try again."
+msgstr ""
+
+#: includes/Classes/FormComponents/FileUploadComponent.php:413
 msgid "Validation Failed"
 msgstr ""
 
@@ -916,435 +944,435 @@ msgstr ""
 msgid "User IP Address"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:43
+#: includes/Classes/GeneralSettings.php:39
 msgid "Applied"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:44
+#: includes/Classes/GeneralSettings.php:40
 msgid "Processing"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:45
+#: includes/Classes/GeneralSettings.php:41
 msgid "Pending"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:46
+#: includes/Classes/GeneralSettings.php:42
 msgid "Completed"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:53
+#: includes/Classes/GeneralSettings.php:49
 msgid "New"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:54
+#: includes/Classes/GeneralSettings.php:50
 msgid "Audited"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:55
+#: includes/Classes/GeneralSettings.php:51
 msgid "Initial rejected"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:56
+#: includes/Classes/GeneralSettings.php:52
 msgid "Interviewed"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:57
+#: includes/Classes/GeneralSettings.php:53
 msgid "Potential"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:58
+#: includes/Classes/GeneralSettings.php:54
 msgid "Shortlisted"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:59
+#: includes/Classes/GeneralSettings.php:55
 msgid "Hired"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:66
+#: includes/Classes/GeneralSettings.php:62
 msgid "Full Time"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:67
+#: includes/Classes/GeneralSettings.php:63
 msgid "Part Time"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:68
+#: includes/Classes/GeneralSettings.php:64
 msgid "Remote"
 msgstr ""
 
-#: includes/Classes/GeneralSettings.php:69
+#: includes/Classes/GeneralSettings.php:65
 msgid "Contractual"
 msgstr ""
 
-#: includes/Classes/Integrations/TinyMceBlock.php:40
+#: includes/Classes/Integrations/TinyMceBlock.php:30
 msgid "Select a Form to insert"
 msgstr ""
 
-#: includes/Classes/Integrations/TinyMceBlock.php:41
+#: includes/Classes/Integrations/TinyMceBlock.php:31
 msgid "Insert Form Shortcode"
 msgstr ""
 
-#: includes/Classes/Integrations/TinyMceBlock.php:42
+#: includes/Classes/Integrations/TinyMceBlock.php:32
 msgid "Please select a Form"
 msgstr ""
 
-#: includes/Classes/Integrations/TinyMceBlock.php:43
+#: includes/Classes/Integrations/TinyMceBlock.php:33
 msgid "Insert Shortcode"
 msgstr ""
 
-#: includes/Classes/Integrations/TinyMceBlock.php:44
+#: includes/Classes/Integrations/TinyMceBlock.php:34
 msgid "Insert job application form"
 msgstr ""
 
-#: includes/Classes/Integrations/TinyMceBlock.php:45
+#: includes/Classes/Integrations/TinyMceBlock.php:35
 msgid "Show form title"
 msgstr ""
 
-#: includes/Classes/Menu.php:37
+#: includes/Classes/Menu.php:33
 msgid "Job Board"
 msgstr ""
 
-#: includes/Classes/Menu.php:46
+#: includes/Classes/Menu.php:42
 msgid "All Jobs"
 msgstr ""
 
-#: includes/Classes/Menu.php:51
-#: includes/Classes/Menu.php:172
+#: includes/Classes/Menu.php:47
+#: includes/Classes/Menu.php:160
 #: includes/Classes/TransStrings.php:65
 #: assets/blocks/job-editor.js:105
-#: src/blocks/job-editor.jsx:122
+#: src/blocks/job-editor.jsx:115
 msgid "Applications"
 msgstr ""
 
-#: includes/Classes/Menu.php:56
+#: includes/Classes/Menu.php:52
 #: includes/Classes/TransStrings.php:341
 msgid "Settings"
 msgstr ""
 
-#: includes/Classes/Menu.php:62
+#: includes/Classes/Menu.php:58
 msgid "Job Categories"
 msgstr ""
 
-#: includes/Classes/Menu.php:169
+#: includes/Classes/Menu.php:157
 #: includes/Classes/TransStrings.php:210
 #: assets/blocks/job-editor.js:112
-#: src/blocks/job-editor.jsx:130
+#: src/blocks/job-editor.jsx:123
 msgid "Job sections"
 msgstr ""
 
-#: includes/Classes/Menu.php:175
+#: includes/Classes/Menu.php:163
 #: assets/blocks/job-editor.js:106
-#: src/blocks/job-editor.jsx:123
+#: src/blocks/job-editor.jsx:116
 msgid "Application Form"
 msgstr ""
 
-#: includes/Classes/Menu.php:178
+#: includes/Classes/Menu.php:166
 #: assets/blocks/job-editor.js:107
-#: src/blocks/job-editor.jsx:124
+#: src/blocks/job-editor.jsx:117
 msgid "Form Settings"
 msgstr ""
 
-#: includes/Classes/Menu.php:181
+#: includes/Classes/Menu.php:169
 #: assets/blocks/job-editor.js:108
-#: src/blocks/job-editor.jsx:125
+#: src/blocks/job-editor.jsx:118
 msgid "Email Notifications"
 msgstr ""
 
-#: includes/Classes/Menu.php:184
+#: includes/Classes/Menu.php:172
 #: assets/blocks/job-editor.js:109
-#: src/blocks/job-editor.jsx:126
+#: src/blocks/job-editor.jsx:119
 msgid "Email Broadcast"
 msgstr ""
 
-#: includes/Classes/Menu.php:187
+#: includes/Classes/Menu.php:175
 #: includes/Classes/TransStrings.php:127
 #: assets/blocks/job-editor.js:112
-#: src/blocks/job-editor.jsx:138
+#: src/blocks/job-editor.jsx:131
 msgid "Edit job post"
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:184
+#: includes/Classes/Models/Forms.php:205
 msgid "Form has been successfully submitted"
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:198
+#: includes/Classes/Models/Forms.php:219
 msgid "Custom input items"
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:214
+#: includes/Classes/Models/Forms.php:235
 msgid "Application fields"
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:216
+#: includes/Classes/Models/Forms.php:237
 msgid "Submission ID"
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:217
+#: includes/Classes/Models/Forms.php:238
 msgid "Submission Hash ID"
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:218
+#: includes/Classes/Models/Forms.php:239
 msgid "Applicant Name"
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:219
+#: includes/Classes/Models/Forms.php:240
 msgid "Applicant Email"
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:224
+#: includes/Classes/Models/Forms.php:245
 msgid "All input field html"
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:306
+#: includes/Classes/Models/Forms.php:333
 msgid "The maximum number of applications has been reached. Please check back later."
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:312
+#: includes/Classes/Models/Forms.php:339
 msgid "The application period has not started yet. Please check back later."
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:313
+#: includes/Classes/Models/Forms.php:340
 msgid "The application period has ended."
 msgstr ""
 
-#: includes/Classes/Models/Forms.php:317
+#: includes/Classes/Models/Forms.php:344
 msgid "You need to log in to submit this form."
 msgstr ""
 
-#: includes/Classes/PostType.php:34
+#: includes/Classes/PostType.php:68
 #: includes/Classes/TransStrings.php:213
 msgid "Jobs"
 msgstr ""
 
-#: includes/Classes/PostType.php:35
-#: includes/Classes/Privacy.php:66
+#: includes/Classes/PostType.php:69
+#: includes/Classes/Privacy.php:61
 #: includes/Classes/TransStrings.php:206
 #: src/blocks/shared/JobPicker.jsx:42
 msgid "Job"
 msgstr ""
 
-#: includes/Classes/PostType.php:36
+#: includes/Classes/PostType.php:70
 msgid "Add new job"
 msgstr ""
 
-#: includes/Classes/PostType.php:37
+#: includes/Classes/PostType.php:71
 msgid "Edit job"
 msgstr ""
 
-#: includes/Classes/PostType.php:38
+#: includes/Classes/PostType.php:72
 msgid "View job"
 msgstr ""
 
-#: includes/Classes/PostType.php:39
+#: includes/Classes/PostType.php:73
 msgid "View job posts"
 msgstr ""
 
-#: includes/Classes/PostType.php:40
+#: includes/Classes/PostType.php:74
 #: includes/Classes/TransStrings.php:316
 msgid "Search jobs"
 msgstr ""
 
-#: includes/Classes/PostType.php:41
+#: includes/Classes/PostType.php:75
 msgid "No jobs found."
 msgstr ""
 
-#: includes/Classes/PostType.php:74
+#: includes/Classes/PostType.php:110
 msgctxt "taxonomy general name"
 msgid "Job Category"
 msgstr ""
 
-#: includes/Classes/PostType.php:75
+#: includes/Classes/PostType.php:111
 msgctxt "taxonomy singular name"
 msgid "Job Category"
 msgstr ""
 
-#: includes/Classes/PostType.php:76
+#: includes/Classes/PostType.php:112
 msgid "Search Job Categories"
 msgstr ""
 
-#: includes/Classes/PostType.php:77
+#: includes/Classes/PostType.php:113
 msgid "All Job Categories"
 msgstr ""
 
-#: includes/Classes/PostType.php:78
+#: includes/Classes/PostType.php:114
 msgid "Parent Job Category"
 msgstr ""
 
-#: includes/Classes/PostType.php:79
+#: includes/Classes/PostType.php:115
 msgid "Parent Job Category:"
 msgstr ""
 
-#: includes/Classes/PostType.php:80
+#: includes/Classes/PostType.php:116
 msgid "Edit Job Category"
 msgstr ""
 
-#: includes/Classes/PostType.php:81
+#: includes/Classes/PostType.php:117
 msgid "Update Job Category"
 msgstr ""
 
-#: includes/Classes/PostType.php:82
+#: includes/Classes/PostType.php:118
 msgid "Add New Job Category"
 msgstr ""
 
-#: includes/Classes/PostType.php:83
+#: includes/Classes/PostType.php:119
 msgid "New Job Category Name"
 msgstr ""
 
-#: includes/Classes/PostType.php:84
+#: includes/Classes/PostType.php:120
 msgid "Job Category"
 msgstr ""
 
-#: includes/Classes/PostType.php:159
+#: includes/Classes/PostType.php:263
 msgid "Apply for this position"
 msgstr ""
 
 #. translators: %s: human readable time difference
-#: includes/Classes/PostType.php:185
+#: includes/Classes/PostType.php:286
 #, php-format
 msgid "%s ago"
 msgstr ""
 
 #. translators: %s: number of vacancies
-#: includes/Classes/PostType.php:196
+#: includes/Classes/PostType.php:297
 #, php-format
 msgid "Vacancy: %s"
 msgid_plural "Vacancies: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Classes/PostType.php:283
+#: includes/Classes/PostType.php:384
 msgid "Job Info"
 msgstr ""
 
-#: includes/Classes/PostType.php:304
-#: includes/Classes/PostType.php:306
-#: assets/blocks/blocks.js:248
+#: includes/Classes/PostType.php:405
+#: includes/Classes/PostType.php:407
+#: assets/blocks/blocks.js:251
 #: assets/blocks/job-editor.js:31
 #: src/blocks/job-details/edit.jsx:10
-#: src/blocks/job-editor.jsx:37
+#: src/blocks/job-editor.jsx:33
 msgid "Location"
 msgstr ""
 
-#: includes/Classes/PostType.php:311
-#: includes/Classes/PostType.php:313
-#: assets/blocks/blocks.js:249
+#: includes/Classes/PostType.php:412
+#: includes/Classes/PostType.php:414
+#: assets/blocks/blocks.js:252
 #: assets/blocks/job-editor.js:41
 #: src/blocks/job-details/edit.jsx:11
-#: src/blocks/job-editor.jsx:45
+#: src/blocks/job-editor.jsx:41
 msgid "Number of vacancies"
 msgstr ""
 
-#: includes/Classes/PostType.php:318
+#: includes/Classes/PostType.php:419
 msgid "Experience Year Requirement"
 msgstr ""
 
-#: includes/Classes/PostType.php:320
+#: includes/Classes/PostType.php:421
 #: assets/blocks/job-editor.js:53
-#: src/blocks/job-editor.jsx:55
+#: src/blocks/job-editor.jsx:51
 msgid "For example: 1-2 years"
 msgstr ""
 
-#: includes/Classes/PostType.php:325
+#: includes/Classes/PostType.php:426
 msgid "Job Type"
 msgstr ""
 
-#: includes/Classes/PostType.php:328
+#: includes/Classes/PostType.php:429
 msgid "Select Job Type"
 msgstr ""
 
-#: includes/Classes/Privacy.php:37
-#: includes/Classes/Privacy.php:46
-#: includes/Classes/Privacy.php:92
+#: includes/Classes/Privacy.php:32
+#: includes/Classes/Privacy.php:41
+#: includes/Classes/Privacy.php:87
 #: includes/Classes/TransStrings.php:208
 msgid "Job applications"
 msgstr ""
 
-#: includes/Classes/Privacy.php:67
+#: includes/Classes/Privacy.php:62
 #: includes/Classes/TransStrings.php:369
 msgid "Submitted at"
 msgstr ""
 
-#: includes/Classes/Privacy.php:69
+#: includes/Classes/Privacy.php:64
 #: includes/Classes/TransStrings.php:129
 msgid "Email"
 msgstr ""
 
-#: includes/Classes/Privacy.php:70
+#: includes/Classes/Privacy.php:65
 #: includes/Classes/TransStrings.php:63
 msgid "Application status"
 msgstr ""
 
-#: includes/Classes/Privacy.php:71
+#: includes/Classes/Privacy.php:66
 #: includes/Classes/TransStrings.php:192
 msgid "IP address"
 msgstr ""
 
-#: includes/Classes/Privacy.php:72
+#: includes/Classes/Privacy.php:67
 #: includes/Classes/TransStrings.php:78
 msgid "Browser"
 msgstr ""
 
-#: includes/Classes/Privacy.php:73
+#: includes/Classes/Privacy.php:68
 msgid "Device"
 msgstr ""
 
-#: includes/Classes/Privacy.php:93
+#: includes/Classes/Privacy.php:88
 msgid "Applications submitted through Ninja Job Board."
 msgstr ""
 
-#: includes/Classes/Privacy.php:138
+#: includes/Classes/Privacy.php:132
 msgid "When you apply for a job, we store the information you enter in the application form, the files you upload (for example your CV), the date, and, if enabled, your IP address and browser. The hiring team uses this data to review your application."
 msgstr ""
 
-#: includes/Classes/Privacy.php:139
+#: includes/Classes/Privacy.php:133
 msgid "Uploaded files are only available to logged-in users who are allowed to review applications. You can ask us to export or erase your application data."
 msgstr ""
 
-#: includes/Classes/SpamProtection.php:56
+#: includes/Classes/SpamProtection.php:50
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/Classes/SpamProtection.php:89
+#: includes/Classes/SpamProtection.php:81
 msgid "Your application could not be sent. Please reload the page and try again."
 msgstr ""
 
-#: includes/Classes/SpamProtection.php:98
+#: includes/Classes/SpamProtection.php:90
 msgid "Please complete the security check."
 msgstr ""
 
-#: includes/Classes/SpamProtection.php:117
+#: includes/Classes/SpamProtection.php:109
 msgid "The security check could not be verified. Please try again."
 msgstr ""
 
-#: includes/Classes/SpamProtection.php:122
+#: includes/Classes/SpamProtection.php:114
 msgid "The security check failed. Please try again."
 msgstr ""
 
-#: includes/Classes/SubmissionHandler.php:41
+#: includes/Classes/SubmissionHandler.php:40
 msgid "Invalid request. Please try again"
 msgstr ""
 
-#: includes/Classes/SubmissionHandler.php:119
+#: includes/Classes/SubmissionHandler.php:117
+msgid "Your application could not be saved. Please try again."
+msgstr ""
+
+#: includes/Classes/SubmissionHandler.php:129
 msgid "Form is successfully submitted"
 msgstr ""
 
-#: includes/Classes/SubmissionHandler.php:154
-msgid "Form Validation failed"
-msgstr ""
-
-#: includes/Classes/Tools/SchedulingSettings.php:88
+#: includes/Classes/Tools/SchedulingSettings.php:82
 msgid "The application limit has been reached."
 msgstr ""
 
-#: includes/Classes/Tools/SchedulingSettings.php:104
+#: includes/Classes/Tools/SchedulingSettings.php:98
 msgid "The application period has not started yet."
 msgstr ""
 
-#: includes/Classes/Tools/SchedulingSettings.php:110
+#: includes/Classes/Tools/SchedulingSettings.php:104
 msgid "Form submission is now closed."
 msgstr ""
 
-#: includes/Classes/Tools/SchedulingSettings.php:123
+#: includes/Classes/Tools/SchedulingSettings.php:117
 msgid "You must be logged in to submit the form."
 msgstr ""
 
@@ -1472,7 +1500,7 @@ msgid "Alignment of the submit button under the form."
 msgstr ""
 
 #: includes/Classes/TransStrings.php:50
-#: includes/Http/Controllers/ApplicationsController.php:187
+#: includes/Http/Controllers/ApplicationsController.php:177
 msgid "All"
 msgstr ""
 
@@ -2630,251 +2658,255 @@ msgstr ""
 msgid "This field is not available."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:389
+#: includes/Classes/TransStrings.php:387
+msgid "This link is not valid."
+msgstr ""
+
+#: includes/Classes/TransStrings.php:390
 #: src/blocks/job-list/edit.jsx:23
 msgid "Title"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:390
+#: includes/Classes/TransStrings.php:391
 msgid "To show the confirmation message on that page, add this shortcode to it:"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:391
+#: includes/Classes/TransStrings.php:392
 msgid "Today"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:392
+#: includes/Classes/TransStrings.php:393
 msgid "Top"
 msgstr ""
 
 #. translators: %s is the total number of items
-#: includes/Classes/TransStrings.php:394
+#: includes/Classes/TransStrings.php:395
 #, php-format
 msgid "Total %s"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:395
+#: includes/Classes/TransStrings.php:396
 msgid "Total recipients"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:396
+#: includes/Classes/TransStrings.php:397
 msgid "Trash"
 msgstr ""
 
 #. translators: %s is the email notification title
-#: includes/Classes/TransStrings.php:400
+#: includes/Classes/TransStrings.php:401
 #, php-format
 msgid "Turn on %s"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:401
+#: includes/Classes/TransStrings.php:402
 msgid "Unnamed applicant"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:402
+#: includes/Classes/TransStrings.php:403
 msgid "Untitled notification"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:403
+#: includes/Classes/TransStrings.php:404
 msgid "Update status"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:404
+#: includes/Classes/TransStrings.php:405
 msgid "Upload a .json file exported from Ninja Job Board. The import creates a new job."
 msgstr ""
 
 #. translators: %1$s and %2$s are merge tags that show the applicant name and email
-#: includes/Classes/TransStrings.php:406
+#: includes/Classes/TransStrings.php:407
 #, php-format
 msgid "Use %1$s and %2$s to add the name and email of each applicant."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:407
+#: includes/Classes/TransStrings.php:408
 msgid "Use an address on your domain so the email is delivered."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:408
+#: includes/Classes/TransStrings.php:409
 msgid "Use the arrow keys and enter to select the day of the month"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:409
+#: includes/Classes/TransStrings.php:410
 msgid "Use the arrow keys and enter to select the month"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:410
+#: includes/Classes/TransStrings.php:411
 msgid "Use the arrow keys and enter to select the year"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:411
+#: includes/Classes/TransStrings.php:412
 msgid "Use the merge tag button to add application data."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:412
+#: includes/Classes/TransStrings.php:413
 msgid "Use the plugin's input styles. Turn off to use your theme's styles."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:413
+#: includes/Classes/TransStrings.php:414
 msgid "User"
 msgstr ""
 
 #. translators: %s is the current date and time on the server
-#: includes/Classes/TransStrings.php:415
+#: includes/Classes/TransStrings.php:416
 #, php-format
 msgid "Uses server time. The time now is %s."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:416
+#: includes/Classes/TransStrings.php:417
 msgid "Value"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:417
+#: includes/Classes/TransStrings.php:418
 msgid "View"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:418
+#: includes/Classes/TransStrings.php:419
 msgid "View application"
 msgstr ""
 
 #. translators: %s is the applicant name
-#: includes/Classes/TransStrings.php:420
+#: includes/Classes/TransStrings.php:421
 #, php-format
 msgid "View application from %s"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:423
+#: includes/Classes/TransStrings.php:424
 msgid "What happens to the form while a restriction is active."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:424
+#: includes/Classes/TransStrings.php:425
 msgid "What the applicant sees after sending the form."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:425
+#: includes/Classes/TransStrings.php:426
 msgid "When a restriction applies"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:426
+#: includes/Classes/TransStrings.php:427
 msgid "When it sends"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:427
+#: includes/Classes/TransStrings.php:428
 msgid "Where field labels sit: above, left of, or right of the field."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:428
+#: includes/Classes/TransStrings.php:429
 msgid "Where replies go. Leave empty to use the sender."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:429
+#: includes/Classes/TransStrings.php:430
 msgid "Where the asterisk shows on required fields."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:430
+#: includes/Classes/TransStrings.php:431
 msgid "Who gets this email"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:431
+#: includes/Classes/TransStrings.php:432
 msgid "Write a note first."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:432
+#: includes/Classes/TransStrings.php:433
 msgid "Write a note for your team"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:433
+#: includes/Classes/TransStrings.php:434
 msgid "Yesterday"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:434
+#: includes/Classes/TransStrings.php:435
 msgid "You can add the job details and the application form next."
 msgstr ""
 
-#: includes/Classes/TransStrings.php:435
+#: includes/Classes/TransStrings.php:436
 msgid "You have no jobs yet"
 msgstr ""
 
-#: includes/Classes/TransStrings.php:436
+#: includes/Classes/TransStrings.php:437
 msgid "Your company"
 msgstr ""
 
 #. translators: %s is a page number
-#: includes/Classes/TransStrings.php:438
+#: includes/Classes/TransStrings.php:439
 #, php-format
 msgid "page %s"
 msgstr ""
 
-#: includes/Http/Controllers/ApplicationsController.php:70
-#: includes/Http/Controllers/ApplicationsController.php:261
-#: includes/Http/Controllers/ApplicationsController.php:287
+#: includes/Http/Controllers/ApplicationsController.php:66
+#: includes/Http/Controllers/ApplicationsController.php:251
+#: includes/Http/Controllers/ApplicationsController.php:277
 msgid "Sorry, no application found."
 msgstr ""
 
-#: includes/Http/Controllers/ApplicationsController.php:88
+#: includes/Http/Controllers/ApplicationsController.php:84
 msgid "Selected submission successfully deleted"
 msgstr ""
 
-#: includes/Http/Controllers/ApplicationsController.php:102
+#: includes/Http/Controllers/ApplicationsController.php:98
 msgid "Please provide note content"
 msgstr ""
 
-#: includes/Http/Controllers/ApplicationsController.php:120
+#: includes/Http/Controllers/ApplicationsController.php:116
 msgid "Note successfully added"
 msgstr ""
 
-#: includes/Http/Controllers/ApplicationsController.php:141
+#: includes/Http/Controllers/ApplicationsController.php:134
 msgid "Please provide a valid status."
 msgstr ""
 
 #. translators: 1: old application status, 2: new application status
-#: includes/Http/Controllers/ApplicationsController.php:153
+#: includes/Http/Controllers/ApplicationsController.php:146
 #, php-format
 msgid "Application status changed from %1$s to %2$s."
 msgstr ""
 
 #. translators: 1: old internal status, 2: new internal status
-#: includes/Http/Controllers/ApplicationsController.php:164
+#: includes/Http/Controllers/ApplicationsController.php:157
 #, php-format
 msgid "Internal status changed from %1$s to %2$s."
 msgstr ""
 
-#: includes/Http/Controllers/ApplicationsController.php:169
+#: includes/Http/Controllers/ApplicationsController.php:162
 msgid "The application already has this status."
 msgstr ""
 
-#: includes/Http/Controllers/ApplicationsController.php:173
+#: includes/Http/Controllers/ApplicationsController.php:166
 msgid "Status has been changed successfully"
 msgstr ""
 
-#: includes/Http/Controllers/ApplicationsController.php:211
-#: includes/Http/Controllers/Controller.php:26
+#: includes/Http/Controllers/ApplicationsController.php:201
+#: includes/Http/Controllers/Controller.php:20
 msgid "Job post not found"
 msgstr ""
 
 #. translators: %s: note text
-#: includes/Http/Controllers/ApplicationsController.php:333
+#: includes/Http/Controllers/ApplicationsController.php:317
 #, php-format
 msgid "Note: %s"
 msgstr ""
 
-#: includes/Http/Controllers/CampaignsController.php:84
+#: includes/Http/Controllers/CampaignsController.php:77
 msgid "Broadcast name, email subject and body are required."
 msgstr ""
 
-#: includes/Http/Controllers/CampaignsController.php:89
+#: includes/Http/Controllers/CampaignsController.php:82
 msgid "No applicant found for your selection."
 msgstr ""
 
-#: includes/Http/Controllers/CampaignsController.php:135
+#: includes/Http/Controllers/CampaignsController.php:128
 msgid "Email broadcast created. Emails will start sending now."
 msgstr ""
 
 #. translators: 1: recipient email address, 2: email subject
-#: includes/Http/Controllers/CampaignsController.php:208
+#: includes/Http/Controllers/CampaignsController.php:201
 #, php-format
 msgid "Email sent to %1$s. Subject: %2$s."
 msgstr ""
 
-#: includes/Http/Controllers/CampaignsController.php:239
+#: includes/Http/Controllers/CampaignsController.php:232
 msgid "Campaign not found"
 msgstr ""
 
@@ -2938,79 +2970,71 @@ msgstr ""
 msgid "Form successfully imported"
 msgstr ""
 
-#: includes/Http/Controllers/FormsController.php:291
+#: includes/Http/Controllers/FormsController.php:288
 msgid "Attach your CV"
 msgstr ""
 
-#: includes/Http/Controllers/FormsController.php:308
+#: includes/Http/Controllers/FormsController.php:305
 msgid "Submit application"
 msgstr ""
 
-#: includes/Http/Controllers/FormsController.php:313
+#: includes/Http/Controllers/FormsController.php:310
 msgid "Your application has been successfully submitted."
 msgstr ""
 
-#: includes/Http/Controllers/FormsController.php:317
+#: includes/Http/Controllers/FormsController.php:314
 msgid "Email notification to admin"
 msgstr ""
 
 #. translators: %s: job title placeholder, for example {wp:post_title}
-#: includes/Http/Controllers/FormsController.php:319
+#: includes/Http/Controllers/FormsController.php:316
 #, php-format
 msgid "New job application for %s"
 msgstr ""
 
-#: includes/Http/Controllers/FormsController.php:320
+#: includes/Http/Controllers/FormsController.php:317
 msgid "Application details:"
 msgstr ""
 
 #. translators: %s: job page URL placeholder, for example {wp:post_url}
-#: includes/Http/Controllers/FormsController.php:323
+#: includes/Http/Controllers/FormsController.php:320
 #, php-format
 msgid "Job page: %s"
 msgstr ""
 
-#: includes/Http/Controllers/FormSettingsController.php:61
+#: includes/Http/Controllers/FormSettingsController.php:58
 msgid "Validation error. Please try again."
 msgstr ""
 
-#: includes/Http/Controllers/FormSettingsController.php:63
+#: includes/Http/Controllers/FormSettingsController.php:60
 msgid "Please add at least one input element"
 msgstr ""
 
-#: includes/Http/Controllers/FormSettingsController.php:69
+#: includes/Http/Controllers/FormSettingsController.php:66
 msgid "Validation failed when saving the form"
 msgstr ""
 
-#: includes/Http/Controllers/FormSettingsController.php:85
-#: includes/Http/Controllers/FormSettingsController.php:131
-#: includes/Http/Controllers/FormSettingsController.php:157
-#: includes/Http/Controllers/FormSettingsController.php:202
-#: includes/Http/Controllers/SettingsController.php:56
+#: includes/Http/Controllers/FormSettingsController.php:82
+#: includes/Http/Controllers/FormSettingsController.php:128
+#: includes/Http/Controllers/FormSettingsController.php:154
+#: includes/Http/Controllers/FormSettingsController.php:199
+#: includes/Http/Controllers/SettingsController.php:52
 msgid "Settings successfully updated"
 msgstr ""
 
-#: includes/Http/Controllers/FormSettingsController.php:242
+#: includes/Http/Controllers/FormSettingsController.php:239
 msgid "Email notifications have been updated."
 msgstr ""
 
-#: includes/Http/Controllers/FormSettingsController.php:251
-msgid "After Form Submission"
-msgstr ""
-
-#: includes/Http/Controllers/FormSettingsController.php:252
-msgid "Send an email when the application form is submitted."
-msgstr ""
-
-#: includes/Http/Controllers/SettingsController.php:48
+#: includes/Http/Controllers/SettingsController.php:44
 msgid "Add the Turnstile site key and secret key, or turn Turnstile off."
 msgstr ""
 
-#: includes/Http/Controllers/SettingsController.php:64
+#: includes/Http/Controllers/SettingsController.php:60
 msgid "Please upload only jpg/png format files"
 msgstr ""
 
-#: includes/Http/Controllers/SettingsController.php:82
+#: includes/Http/Controllers/SettingsController.php:78
 msgid "Something is wrong when uploading the file"
 msgstr ""
 
@@ -3019,7 +3043,7 @@ msgid "Application Details"
 msgstr ""
 
 #. translators: 1: plugin name, 2: link to the plugin author's website
-#: includes/views/email/default/footer.php:11
+#: includes/views/email/default/footer.php:8
 #, php-format
 msgid "%1$s plugin made by %2$s"
 msgstr ""
@@ -3037,10 +3061,10 @@ msgid "All categories"
 msgstr ""
 
 #: includes/views/templates/job_list.php:37
-#: assets/blocks/blocks.js:250
+#: assets/blocks/blocks.js:253
 #: assets/blocks/job-editor.js:52
 #: src/blocks/job-details/edit.jsx:12
-#: src/blocks/job-editor.jsx:54
+#: src/blocks/job-editor.jsx:50
 msgid "Experience"
 msgstr ""
 
@@ -3050,55 +3074,55 @@ msgstr ""
 msgid "Closes %s"
 msgstr ""
 
-#: wp-job-board.php:133
-#: wp-job-board.php:136
+#: wp-job-board.php:128
+#: wp-job-board.php:131
 msgid "Sorry, no application confirmation found. Please check your URL."
 msgstr ""
 
-#: assets/blocks/blocks.js:247
+#: assets/blocks/blocks.js:250
 #: assets/blocks/job-editor.js:21
 #: src/blocks/job-details/edit.jsx:9
-#: src/blocks/job-editor.jsx:29
+#: src/blocks/job-editor.jsx:25
 msgid "Job type"
 msgstr ""
 
-#: assets/blocks/blocks.js:251
+#: assets/blocks/blocks.js:254
 #: src/blocks/job-details/edit.jsx:13
 msgid "Posted date"
 msgstr ""
 
-#: assets/blocks/blocks.js:261
+#: assets/blocks/blocks.js:264
 #: src/blocks/job-details/edit.jsx:30
 msgid "Job details settings"
 msgstr ""
 
-#: assets/blocks/blocks.js:261
+#: assets/blocks/blocks.js:264
 #: src/blocks/job-details/edit.jsx:33
 msgid "Show"
 msgstr ""
 
-#: assets/blocks/blocks.js:281
+#: assets/blocks/blocks.js:284
 #: src/blocks/job-details/edit.jsx:57
 msgid "Job Details"
 msgstr ""
 
-#: assets/blocks/blocks.js:282
+#: assets/blocks/blocks.js:285
 #: src/blocks/job-details/edit.jsx:58
 msgid "Choose the job whose details you want to show."
 msgstr ""
 
 #: assets/blocks/job-editor.js:18
-#: src/blocks/job-editor.jsx:27
+#: src/blocks/job-editor.jsx:23
 msgid "Job details"
 msgstr ""
 
 #: assets/blocks/job-editor.js:23
-#: src/blocks/job-editor.jsx:31
+#: src/blocks/job-editor.jsx:27
 msgid "Select job type"
 msgstr ""
 
 #: assets/blocks/job-editor.js:32
-#: src/blocks/job-editor.jsx:38
+#: src/blocks/job-editor.jsx:34
 msgid "For example: Remote, or Dhaka"
 msgstr ""
 

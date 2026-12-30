@@ -5,6 +5,7 @@ namespace WPJobBoard\Classes\FormComponents;
 use WPJobBoard\Classes\ArrayHelper;
 use WPJobBoard\Classes\File\FileAccess;
 use WPJobBoard\Classes\File\FileHandler;
+use WPJobBoard\Classes\File\PendingUploads;
 use WPJobBoard\Classes\Models\Forms;
 use WPJobBoard\Classes\Tools\SchedulingSettings;
 
@@ -154,21 +155,36 @@ class FileUploadComponent extends BaseComponent
             return sprintf(_n('You can upload a maximum of %d file.', 'You can upload a maximum of %d files.', $maxFiles, 'ninja-job-board'), $maxFiles);
         }
 
+        $formId = ArrayHelper::get($form_data, '__wpjb_form_id');
+        $uploads = array_filter($dataValues, function ($token) use ($formId, $elementId) {
+            return PendingUploads::find($token, $formId, $elementId);
+        });
+
+        // Also for an optional field: the applicant must know that the file is not in the application
+        if (count($uploads) < count($dataValues)) {
+            return $this->uploadAgainMessage($element);
+        }
+
         $isRequired = ArrayHelper::get($element, 'options.required') == 'yes';
         if (!$isRequired) {
             return false;
         }
 
-        if (!$dataValues) {
+        if (!$uploads) {
             /* translators: %s: field label */
             $error = sprintf(__('%s is required. Please upload the required files.', 'ninja-job-board'), ArrayHelper::get($element, 'options.label'));
         }
         return $error;
     }
 
+    private function uploadAgainMessage($element)
+    {
+        /* translators: %s: field label */
+        return sprintf(__('%s: an uploaded file is no longer available. Please remove it and upload it again.', 'ninja-job-board'), ArrayHelper::get($element, 'options.label'));
+    }
+
     /**
-     * Only files this plugin uploaded for this form and field pass: the upload transient record is consumed here,
-     * so the client can not submit arbitrary names, URLs, or another applicant's file.
+     * Only files uploaded for this form and field pass, and each one only once (see PendingUploads).
      */
     public function formatUploadedValue($dataName, $element, $data)
     {
@@ -177,38 +193,28 @@ class FileUploadComponent extends BaseComponent
         }
 
         $files = ArrayHelper::get($data, $dataName);
+        $files = is_array($files) ? array_filter($files) : array(); // The same values as in the validation
 
-        if (!$files || !is_array($files)) {
-            return [];
+        if (!$files) {
+            return array();
         }
 
         $formId = absint(ArrayHelper::get($data, '__wpjb_form_id'));
-        $uploadDir = FileHandler::getUploadDir();
+        $uploadUrl = FileHandler::getUploadDir()['url'];
         $maxFiles = absint(ArrayHelper::get($element, 'options.max_allowed_files'));
 
         $fullPathFiles = array();
         foreach ($files as $file) {
-            if (!is_string($file)) {
-                continue;
+            $fileName = PendingUploads::claim($file, $formId, $element['id']);
+            if (!$fileName) {
+                // Another request used the file after the validation, for example a second click on the button
+                wp_send_json_error(array(
+                    'message' => __('Form Validation failed', 'ninja-job-board'),
+                    'errors'  => array($element['id'] => $this->uploadAgainMessage($element))
+                ), 423);
             }
 
-            $fileName = sanitize_file_name(wp_basename($file));
-
-            if (!$fileName || $fileName !== $file || !FileHandler::isPluginFileName($fileName)) {
-                continue;
-            }
-
-            if (!file_exists($uploadDir['path'] . '/' . $fileName)) {
-                continue;
-            }
-
-            $record = get_transient(FileHandler::uploadRecordKey($fileName));
-            if (!$record || $record !== $formId . ':' . $element['id']) {
-                continue;
-            }
-            delete_transient(FileHandler::uploadRecordKey($fileName));
-
-            $fullPathFiles[] = $uploadDir['url'] . '/' . $fileName;
+            $fullPathFiles[] = $uploadUrl . '/' . $fileName;
 
             if ($maxFiles && count($fullPathFiles) >= $maxFiles) {
                 break;
@@ -335,6 +341,10 @@ class FileUploadComponent extends BaseComponent
             $this->sendError(__('Form not found', 'ninja-job-board'), 'no form found');
         }
 
+        if (Forms::needsPassword($formId)) {
+            $this->sendError(__('This job is password protected. Please reload the page and enter the password.', 'ninja-job-board'), 'password', 403);
+        }
+
         // The same schedule, entry limit and login rules as the submission
         $restrictions = (new SchedulingSettings())->validateForm(array(), $formId);
         if ($restrictions) {
@@ -363,14 +373,13 @@ class FileUploadComponent extends BaseComponent
             $this->sendError(esc_html($file['error']), 'upload_error');
         }
 
-        $fileName = wp_basename($file['file']);
-
-        // Server-side record: this file belongs to this form field. It is consumed on submission.
-        set_transient(FileHandler::uploadRecordKey($fileName), $formId . ':' . $element['id'], DAY_IN_SECONDS);
+        $token = PendingUploads::add(wp_basename($file['file']), $formId, $element['id']);
+        if (!$token) {
+            $this->sendError(__('The file could not be saved. Please try again.', 'ninja-job-board'), 'upload_error', 500);
+        }
 
         wp_send_json(array(
-            'file'          => $fileName,
-            'url'           => esc_url_raw($file['url']),
+            'file'          => $token,
             'type'          => sanitize_mime_type($file['type']),
             'original_name' => sanitize_file_name($uploadFile['name'])
         ), 200);

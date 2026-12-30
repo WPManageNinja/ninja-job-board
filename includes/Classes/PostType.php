@@ -2,6 +2,8 @@
 
 namespace WPJobBoard\Classes;
 
+use WPJobBoard\Classes\Models\Forms;
+
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -11,9 +13,45 @@ class PostType
 
     private $postTypeName = 'wp_job_board';
 
+    // Form settings that only the plugin's own screens may write
+    const SETTINGS_META_KEYS = array(
+        'wpjobboard_application_builder_settings',
+        'wpjobboard_submit_button_settings',
+        'jobboard_confirmation_settings',
+        'wpjobboard_form_design_settings',
+        'wpjb_email_notifications',
+        'wpjb_form_scheduling_settings',
+        'wpjobboard_show_title_description',
+        'application_start_timestamp',
+        'application_end_timestamp'
+    );
+
+    /**
+     * The plugin permissions that grant each WordPress capability for jobs (see grantJobCaps).
+     * WordPress adds the "others" and "published" capabilities itself, so an "own" permission stays on own jobs.
+     */
+    const CAP_PERMISSIONS = array(
+        'create_wpjb_jobs'           => array('wpjb_can_add_form'),
+        'edit_wpjb_jobs'             => array('wpjb_can_add_form', 'wpjb_can_edit_own_form', 'wpjb_can_edit_all_forms'),
+        'publish_wpjb_jobs'          => array('wpjb_can_add_form', 'wpjb_can_edit_own_form', 'wpjb_can_edit_all_forms'),
+        'edit_published_wpjb_jobs'   => array('wpjb_can_add_form', 'wpjb_can_edit_own_form', 'wpjb_can_edit_all_forms'),
+        'edit_others_wpjb_jobs'      => array('wpjb_can_edit_all_forms'),
+        'edit_private_wpjb_jobs'     => array('wpjb_can_edit_all_forms'),
+        'read_private_wpjb_jobs'     => array('wpjb_can_edit_all_forms', 'wpjb_can_delete_all_forms'),
+        'delete_wpjb_jobs'           => array('wpjb_can_delete_own_created_forms', 'wpjb_can_delete_all_forms'),
+        'delete_published_wpjb_jobs' => array('wpjb_can_delete_own_created_forms', 'wpjb_can_delete_all_forms'),
+        'delete_others_wpjb_jobs'    => array('wpjb_can_delete_all_forms'),
+        'delete_private_wpjb_jobs'   => array('wpjb_can_delete_all_forms'),
+        'assign_wpjb_job_terms'      => array('wpjb_can_add_form', 'wpjb_can_edit_own_form', 'wpjb_can_edit_all_forms')
+    );
+
     public function __construct()
     {
         add_action('init', array($this, 'register'));
+
+        $this->protectSettingsMeta();
+
+        add_filter('user_has_cap', array($this, 'grantJobCaps'), 10, 4);
 
         add_filter('the_content', array($this, 'pushApplicationForm'), 10, 2);
 
@@ -43,7 +81,10 @@ class PostType
             'labels'             => $labels,
             'publicly_queryable' => true,
             'show_in_menu'       => false,
-            'capability_type'    => 'post',
+            // Own capabilities, which no WordPress role has: the plugin permissions grant them (grantJobCaps).
+            'capability_type'    => array('wpjb_job', 'wpjb_jobs'),
+            'capabilities'       => array('create_posts' => 'create_wpjb_jobs'),
+            'map_meta_cap'       => true,
             'public'             => true,
             'show_in_admin_bar'  => false,
             'has_archive'        => true,
@@ -82,6 +123,13 @@ class PostType
         $categorySlug = apply_filters('wpjobboard/job_category_slug', 'wpjb-job-categories');
 
         $args = array(
+            // Categories are shared by all jobs, so an "own" permission can assign them but not change them
+            'capabilities'      => array(
+                'manage_terms' => 'edit_others_wpjb_jobs',
+                'edit_terms'   => 'edit_others_wpjb_jobs',
+                'delete_terms' => 'edit_others_wpjb_jobs',
+                'assign_terms' => 'assign_wpjb_job_terms'
+            ),
             'hierarchical'      => true,
             'labels'            => $labels,
             'show_ui'           => true,
@@ -122,6 +170,65 @@ class PostType
         }
     }
 
+    /**
+     * Grant the job capabilities from the plugin permissions. Nothing is stored in roles or users.
+     *
+     * @param array    $allCaps Capabilities the user has
+     * @param array    $caps    Capabilities this check needs
+     * @param array    $args
+     * @param \WP_User $user
+     */
+    public function grantJobCaps($allCaps, $caps, $args, $user)
+    {
+        static $checking = array();
+
+        // Runs on every capability check of every plugin: another capability costs one isset
+        foreach ((array)$caps as $cap) {
+            if (!is_string($cap) || !isset(self::CAP_PERMISSIONS[$cap])) {
+                continue;
+            }
+
+            // Another plugin can map one of our permissions back to this capability: that would never end
+            $key = $user->ID . '|' . $cap;
+            if (isset($checking[$key])) {
+                continue;
+            }
+
+            $permissions = array_merge(array('manage_options', 'wpjb_full_access'), self::CAP_PERMISSIONS[$cap]);
+            if ($cap === 'assign_wpjb_job_terms') {
+                // The block editor shows job categories in previews only with this capability. It changes no job
+                // by itself: that also needs edit access to the job.
+                $permissions[] = 'edit_posts';
+            }
+
+            // has_cap() and not $allCaps, because other plugins can grant a permission through a filter.
+            // It comes back here once, for a capability that is not ours.
+            $checking[$key] = true;
+            try {
+                foreach ($permissions as $permission) {
+                    if ($user->has_cap($permission)) {
+                        $allCaps[$cap] = true;
+                        break;
+                    }
+                }
+            } finally {
+                unset($checking[$key]);
+            }
+        }
+
+        return $allCaps;
+    }
+
+    /**
+     * Only the settings screens of the plugin write the form settings. They do not use these capabilities.
+     */
+    private function protectSettingsMeta()
+    {
+        foreach (self::SETTINGS_META_KEYS as $metaKey) {
+            add_filter('auth_post_meta_' . $metaKey . '_for_' . $this->postTypeName, '__return_false');
+        }
+    }
+
     public function pushApplicationForm($content)
     {
         if (!is_singular('wp_job_board')) {
@@ -138,6 +245,11 @@ class PostType
         }
 
         if (has_block('ninja-job-board/application-form', $post) || has_shortcode($post->post_content, 'wp_job_form')) {
+            return $content;
+        }
+
+        // WordPress already shows the password form in place of the content
+        if (Forms::needsPassword($post->ID)) {
             return $content;
         }
 

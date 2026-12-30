@@ -56,7 +56,7 @@ class Menu
 
         $submenu['wpjobboard.php']['job_categories'] = array(
             __('Job Categories', 'ninja-job-board'),
-            $menuPermission,
+            'edit_others_wpjb_jobs', // The capability of the screen itself (see PostType::registerJobCategories)
             'edit-tags.php?taxonomy=wpjb-job-categories&post_type=wp_job_board',
         );
     }
@@ -99,8 +99,10 @@ class Menu
                 'applicationStatuses' => GeneralSettings::getApplicationStatuses(),
                 'internalStatuses'    => GeneralSettings::getInternalStatuses(),
                 'rest'                => array(
-                    'root'  => esc_url_raw(rest_url(\WPJobBoard\Http\Router::NAMESPACE_V1)),
-                    'nonce' => wp_create_nonce('wp_rest')
+                    'root'             => esc_url_raw(rest_url(\WPJobBoard\Http\Router::NAMESPACE_V1)),
+                    'nonce'            => wp_create_nonce('wp_rest'),
+                    // See isSafeRestUrl() in restGuard.js
+                    'query_separators' => (string) ini_get('arg_separator.input')
                 ),
                 'forms_count'         => Forms::getTotalCount(),
                 'assets_url'          => WPJOBBOARD_URL . 'assets/',

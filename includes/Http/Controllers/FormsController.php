@@ -2,6 +2,7 @@
 
 namespace WPJobBoard\Http\Controllers;
 
+use WPJobBoard\Classes\AccessControl;
 use WPJobBoard\Classes\ArrayHelper;
 use WPJobBoard\Classes\Models\Forms;
 use WPJobBoard\Classes\Tools\GlobalTools;
@@ -27,13 +28,16 @@ class FormsController extends Controller
             $args['s'] = $search;
         }
 
+        // After the filter, so an extension can not widen the list by accident
+        $args['author'] = AccessControl::listAuthorId('get_forms', 'forms');
+
         return Forms::getForms($args, array('entries_count'));
     }
 
     public function available(\WP_REST_Request $request)
     {
         return array(
-            'forms' => Forms::getAllAvailableForms()
+            'forms' => Forms::getAllAvailableForms(AccessControl::listAuthorId('get_available_forms', 'submissions'))
         );
     }
 

@@ -7,7 +7,7 @@ const ServerSideRender = wp.serverSideRender;
 export default function Edit({ attributes, setAttributes, name }) {
     const { title, categories, showFilter, currentOnly, postsPerPage, order } = attributes;
 
-    const terms = useSelect((select) => select('core').getEntityRecords('taxonomy', 'wpjb-job-categories', { per_page: 100, hide_empty: false })) || [];
+    const terms = useSelect((select) => select('core').getEntityRecords('taxonomy', 'wpjb-job-categories', { context: 'view', per_page: 100, hide_empty: false })) || [];
     const nameBySlug = {};
     const slugByName = {};
     terms.forEach((term) => {
